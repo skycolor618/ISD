@@ -213,6 +213,48 @@ body,button,input,select{font-family:PreviewCodeLatin,Pretendard,sans-serif}
 .transport{bottom:36px}#clock{font-size:16px;width:102px;flex-basis:102px}.ticks{font-size:10px}#speed{font-size:12px;width:64px}.speed-option{font-size:13px}
 }
 </style>
+<style id="marked-ui-sizing">
+@media(min-width:1100px){
+.mixed-title{width:410px}
+aside[aria-label="노선 선택"]{width:clamp(235px,16.5vw,298px)}
+.search-field{min-height:60px;padding:15px 17px;gap:11px}
+#station-search{font-size:16px}.search-field>svg{width:18px;height:18px}
+.legend-head{margin-top:15px;margin-bottom:13px}
+.key{font-size:15px;font-weight:400;min-height:clamp(34px,3.65svh,47px)}
+.header-controls{gap:18px}.view-mode button{font-size:14px;padding:13px 20px}
+#month-trigger{font-size:14px;min-width:145px;padding:14px 32px 14px 16px}
+.view-tools{gap:16px;padding:9px 12px}.view-tools button{font-size:15px;padding:6px}.view-tools button:last-child{font-size:13px}
+.transport{bottom:48px}
+}
+@media(min-width:1100px) and (max-width:1499px){.mixed-title{width:350px}}
+</style>
+<style id="detail-readable-proportions">
+@media(min-width:1100px){
+#detail{width:clamp(335px,24vw,425px);padding-left:28px;padding-right:18px}
+.view-tools{right:calc(clamp(335px,24vw,425px) + 48px)}
+#detail-lines span{font-size:14px}#detail-time{font-size:14px}
+.detail-section h3{font-size:15px}.spark-labels{font-size:14px}
+.stat-row{font-size:15px}.stat-row b{font-size:15px}
+.breakdown-head,.breakdown-percent{font-size:15px}
+.breakdown-head{padding-right:66px}.breakdown-percent{flex-basis:56px}
+#line-breakdown{gap:16px}.breakdown-rail{height:6px}
+.detail-facts span,.detail-facts small,#detail-note{font-size:14px;line-height:1.55}
+.detail-facts strong{font-size:25px}#peer-comparison{font-size:13px}#peer-change{font-size:15px}
+}
+</style>
+<style id="balanced-ui-final">
+@media(min-width:1100px){
+aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
+.search-field{min-height:46px;padding:10px 15px;gap:10px}#station-search{font-size:15px}.search-field>svg{width:16px;height:16px}
+.legend-head{margin-top:16px;margin-bottom:10px}
+#legend{gap:2px}.key{flex:1 1 0;min-height:25px;max-height:36px;font-size:15px;font-weight:400;padding-top:0;padding-bottom:0}
+#detail{width:clamp(310px,22vw,390px);padding-left:25px;padding-right:16px}
+.view-tools{right:calc(clamp(310px,22vw,390px) + 48px);gap:12px;padding:6px 9px}
+.view-tools button{font-size:13px;padding:4px}.view-tools button:last-child{font-size:12px}
+.view-mode button{font-size:13px;padding:10px 17px}#month-trigger{font-size:13px;min-width:126px;padding:11px 30px 11px 13px}
+.transport{bottom:38px}
+}
+</style>
 </head>
 <body>
 <main id="scene" aria-label="서울 지하철 시간대별 이용량 ver.2">
