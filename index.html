@@ -92,7 +92,7 @@ aside{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:140px
 #sea-ground{image-rendering:pixelated}
 /* Approved URBAN TIDE UI: fixed side areas, no decorative dividers. */
 :root{--ink:#344c50;--muted:#7d8987;--blue:#4d7180;--surface:#faf9f4;--panel:#e7ede9}
-header{left:36px;right:36px;top:28px;height:60px;z-index:3}.context{display:block}.context small{display:block;font-size:9px;letter-spacing:.14em;margin-bottom:9px}.context h1{font-size:39px;line-height:1.1;letter-spacing:-.055em;font-weight:500;margin:0}.context h1 span{font-weight:300}.header-controls{gap:18px}.view-mode{padding:4px;background:#e5e7df;border-radius:11px;gap:3px}.view-mode button{padding:10px 17px;border:0;border-radius:8px;font-size:12px}.view-mode button[aria-pressed=true]{background:var(--surface);font-weight:400;border:0}.month-control>span:first-child{display:none}.select-wrap:after{right:12px}.month-control select{background:var(--surface);border:0;border-radius:9px;font-size:11px;padding:11px 29px 11px 12px}
+header{left:36px;right:36px;top:28px;height:60px;z-index:3}.context{display:block}.context small{display:block;font-size:9px;letter-spacing:.14em;margin-bottom:9px}.context h1{font-size:39px;line-height:1.1;letter-spacing:-.055em;font-weight:500;margin:0;color:#5b7478;transform:scaleY(1.08);transform-origin:left center}.context h1 span{font-weight:300}.header-controls{gap:18px}.view-mode{padding:4px;background:#e5e7df;border-radius:11px;gap:3px}.view-mode button{padding:10px 17px;border:0;border-radius:8px;font-size:12px}.view-mode button[aria-pressed=true]{background:var(--surface);font-weight:400;border:0}.month-control>span:first-child{display:none}.select-wrap:after{right:12px}.month-control select{background:var(--surface);border:0;border-radius:9px;font-size:11px;padding:11px 29px 11px 12px}
 aside[aria-label="노선 선택"]{left:36px;top:126px;bottom:126px;width:166px;transform:none;display:flex;flex-direction:column;gap:0;z-index:4}.station-search{margin:0;flex-shrink:0}.search-field{border:0;padding:12px;background:var(--surface);border-radius:11px;gap:9px}.search-field:focus-within{border:0}#station-search{font-size:12px}#station-results{top:48px;border:0;border-radius:10px;background:var(--surface);box-shadow:0 8px 24px #344c5012}.station-result{border:0;border-radius:6px;padding:10px 8px}.station-result:hover,.station-result[aria-selected=true]{background:var(--panel)}
 .legend-head{display:flex;align-items:center;justify-content:space-between;margin:24px 9px 12px;flex-shrink:0}.legend-title{display:block;border:0;padding:0;margin:0;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.015em}.legend-reset{display:block;border:0;margin:0;padding:4px;font-size:10px;color:var(--muted)}#legend{max-height:none;min-height:0;flex:1;gap:2px}.key{width:100%;min-height:clamp(29px,3.18svh,36px);padding:0 10px;gap:10px;border:0;border-radius:8px;font-size:12px}.key .dot{width:8px;height:8px}.key:hover,.key:focus-visible{background:rgba(255,255,250,.38)}.key.is-disabled{color:#aeb5ad}.key.is-disabled .line-label{text-decoration:none}
 #detail{right:36px;top:126px;bottom:auto;max-height:calc(100svh - 252px);width:278px;padding:24px;border:0;border-radius:16px;background:var(--panel);z-index:3}.detail-top{margin-bottom:22px;font-size:10px;letter-spacing:.04em;color:var(--muted)}#detail-close{display:none}#detail-name{font-size:31px;font-weight:500;line-height:1.2;letter-spacing:-.045em;margin:0 0 13px}#detail-lines{gap:4px;flex-wrap:wrap;margin-bottom:29px}#detail-lines i{width:6px;height:6px}#detail-lines span{flex-basis:100%;font-size:10px;line-height:1.65;color:var(--muted);margin-top:3px}#detail-time{font-size:11px;color:var(--muted)}.count{font-size:38px;line-height:1.2;font-weight:400;letter-spacing:-.045em}.count small{font-size:10px;color:var(--muted)}#detail-note{font-size:10px;color:var(--muted);margin:10px 0 0}.detail-section{border:0;padding:0;margin-top:35px}.detail-section h3{font-size:11px;color:#637c7d;margin:0 0 17px}#spark{height:80px}#spark-area{display:none}#spark-line{stroke-width:2!important}#spark-guide{stroke:#344c5040;stroke-dasharray:1 4}#spark-dot{r:3;fill:var(--panel);stroke:#4d7180;stroke-width:1.2}.spark-labels{font-size:9px;margin:4px 0 25px;color:var(--muted)}.stat-row{font-size:10px;line-height:1.5;padding:0;margin-top:14px}.stat-row span{color:var(--muted)}.stat-row b{font-size:12px;font-weight:500}
@@ -140,8 +140,8 @@ aside[aria-label="노선 선택"]{left:36px;top:126px;bottom:126px;width:166px;t
 /* Balanced scrollbar spacing: 4px on both sides of the search thumb. */
 #station-results{padding-right:3px}#station-results.has-scroll{padding-right:11px}#search-scrollbar{right:0}
 /* 3px detail thumb with 6px of space on each side. */
-#detail{padding-right:24px;overflow-y:scroll;scrollbar-gutter:stable;background:rgba(255,255,250,.38);scrollbar-width:auto;scrollbar-color:rgba(80,98,103,.28) transparent}
-#detail::-webkit-scrollbar{width:24px}#detail::-webkit-scrollbar-track{background:transparent;margin-block:12px}#detail::-webkit-scrollbar-thumb{background:rgba(80,98,103,.28);border:10.5px solid transparent;background-clip:padding-box;border-radius:16px}#detail::-webkit-scrollbar-thumb:hover{background-color:rgba(80,98,103,.40)}
+#detail{padding-right:24px;overflow-y:scroll;scrollbar-gutter:stable;background:rgba(255,255,250,.38);scrollbar-width:auto;scrollbar-color:auto}
+#detail::-webkit-scrollbar{width:6px}#detail::-webkit-scrollbar-track{background:transparent;margin-block:12px}#detail::-webkit-scrollbar-thumb{background:rgba(80,98,103,.19);border:1.5px solid transparent;background-clip:padding-box;border-radius:16px}#detail::-webkit-scrollbar-thumb:hover{background-color:rgba(80,98,103,.29)}
 
 aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[aria-label="노선 선택"]{bottom:91px}}
 
@@ -178,12 +178,29 @@ header.month-open{z-index:8}
  .view-tools{right:calc(clamp(310px,23vw,400px) + 60px)}
 }
 </style>
+<style>#station-search-pin{position:fixed;transform:translate(-50%,-100%);padding:5px 8px;background:rgba(49,61,65,.6);color:#f6f7f5;border-radius:5px;font-size:11px;line-height:1.4;white-space:nowrap;pointer-events:none;z-index:9}</style>
+<style>.context h1{transform:none!important;font-size:0!important;line-height:1!important}.mixed-title{display:block;width:326px;height:auto;overflow:visible}@media(min-width:1500px){.mixed-title{width:382px}}@media(max-width:900px){.mixed-title{width:275px}}@media(max-width:600px){.mixed-title{width:205px}}</style><style id="latin-mono-preview">
+@font-face{font-family:PreviewCodeLatin;src:local("Menlo-Regular"),local("Menlo"),local("Consolas"),local("DejaVu Sans Mono");font-style:normal;font-weight:100 900;unicode-range:U+0020-007E,U+00D7}
+body,button,input,select{font-family:PreviewCodeLatin,Pretendard,sans-serif}
+.context small{font-family:PreviewCodeLatin,Pretendard,sans-serif}
+</style>
+<style id="quiet-route-scrollbar">#legend{scrollbar-width:auto;scrollbar-color:auto}#legend::-webkit-scrollbar{width:6px;height:6px}#legend::-webkit-scrollbar-track{background:transparent}#legend::-webkit-scrollbar-thumb{background:rgba(80,98,103,.14);border:1.5px solid transparent;background-clip:padding-box;border-radius:8px}#legend::-webkit-scrollbar-thumb:hover{background-color:rgba(80,98,103,.24)}</style>
+<style id="count-comma-tuning">#detail-count .count-comma{display:inline;font-size:.82em;margin-inline:-.01em;letter-spacing:inherit}</style>
+<style id="reduced-radius-preview">
+#detail,.transport{border-radius:3px}
+.search-field,#station-results,#month-trigger,.month-control select,#month-menu,#speed-menu{border-radius:4px}
+.view-tools,#speed,.view-mode{border-radius:3px}
+.view-mode button,.station-result,#month-menu button,.speed-option,.key{border-radius:2px}
+.spark-tip,#station-hover-tip,#station-search-pin{border-radius:2px}
+.breakdown-rail,.breakdown-fill,.track,#thumb{border-radius:1px}
+</style>
+<style id="compact-control-heights">.search-field{padding-top:9px;padding-bottom:9px}.transport{height:66px;padding-top:15px;padding-bottom:15px}</style>
 </head>
 <body>
 <main id="scene" aria-label="서울 지하철 시간대별 이용량 ver.2">
 <canvas id="water" aria-hidden="true"></canvas>
 <svg id="chart" viewBox="0 0 2016 1260" aria-label="역별 이용량 자갈 차트"><defs id="paint"><clipPath id="plot-clip"><rect id="clip-rect"/></clipPath></defs><g id="clipped"><g id="viewport"><g id="edges"></g><g id="stones"></g></g></g></svg>
-<header><div class="context"><small>SEOUL SUBWAY OBSERVATIONS</small><h1>SEOUL <span>SUBWAY</span></h1><span id="view-subtitle" hidden>시간대별 이용량</span></div><div class="header-controls"><nav class="view-mode" aria-label="이용량 보기 방식"><button id="mode-hourly" type="button" aria-pressed="true">일별</button><button id="mode-weekday" type="button" aria-pressed="false">요일별</button><button id="mode-monthly" type="button" aria-pressed="false">월별</button></nav><div class="month-control"><span id="average-basis">일평균 기준</span><span class="select-wrap"><select id="month" aria-label="조회 월"></select></span></div></div></header>
+<header><div class="context"><small>SEOUL SUBWAY OBSERVATIONS</small><h1><svg class="mixed-title" aria-label="SEOUL SUBWAY" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808.19 109"><g fill="#234e59" transform="translate(10 89)"><path transform="translate(0 0)" d="M17.40 -0.10h20.40v1.70h-20.40ZM-1.30 -1.80h5.10v1.70h-5.10ZM12.30 -1.80h32.30v1.70h-32.30ZM-1.30 -3.50h6.80v1.70h-6.80ZM7.20 -3.50h40.80v1.70h-40.80ZM-1.30 -5.20h22.10v1.70h-22.10ZM36.10 -5.20h13.60v1.70h-13.60ZM-1.30 -6.90h18.70v1.70h-18.70ZM39.50 -6.90h13.60v1.70h-13.60ZM-1.30 -8.60h17.00v1.70h-17.00ZM41.20 -8.60h13.60v1.70h-13.60ZM0.40 -10.30h13.60v1.70h-13.60ZM42.90 -10.30h13.60v1.70h-13.60ZM0.40 -12.00h11.90v1.70h-11.90ZM42.90 -12.00h15.30v1.70h-15.30ZM0.40 -13.70h11.90v1.70h-11.90ZM42.90 -13.70h15.30v1.70h-15.30ZM0.40 -15.40h10.20v1.70h-10.20ZM44.60 -15.40h15.30v1.70h-15.30ZM2.10 -17.10h8.50v1.70h-8.50ZM44.60 -17.10h15.30v1.70h-15.30ZM2.10 -18.80h6.80v1.70h-6.80ZM42.90 -18.80h17.00v1.70h-17.00ZM2.10 -20.50h6.80v1.70h-6.80ZM42.90 -20.50h18.70v1.70h-18.70ZM2.10 -22.20h6.80v1.70h-6.80ZM41.20 -22.20h20.40v1.70h-20.40ZM2.10 -23.90h5.10v1.70h-5.10ZM39.50 -23.90h22.10v1.70h-22.10ZM3.80 -25.60h3.40v1.70h-3.40ZM37.80 -25.60h23.80v1.70h-23.80ZM34.40 -27.30h27.20v1.70h-27.20ZM29.30 -29.00h30.60v1.70h-30.60ZM24.20 -30.70h35.70v1.70h-35.70ZM20.80 -32.40h37.40v1.70h-37.40ZM17.40 -34.10h39.10v1.70h-39.10ZM15.70 -35.80h39.10v1.70h-39.10ZM14.00 -37.50h39.10v1.70h-39.10ZM12.30 -39.20h37.40v1.70h-37.40ZM10.60 -40.90h35.70v1.70h-35.70ZM10.60 -42.60h30.60v1.70h-30.60ZM10.60 -44.30h27.20v1.70h-27.20ZM8.90 -46.00h23.80v1.70h-23.80ZM8.90 -47.70h22.10v1.70h-22.10ZM58.20 -47.70h3.40v1.70h-3.40ZM8.90 -49.40h20.40v1.70h-20.40ZM56.50 -49.40h6.80v1.70h-6.80ZM8.90 -51.10h18.70v1.70h-18.70ZM56.50 -51.10h6.80v1.70h-6.80ZM10.60 -52.80h15.30v1.70h-15.30ZM56.50 -52.80h6.80v1.70h-6.80ZM10.60 -54.50h15.30v1.70h-15.30ZM56.50 -54.50h6.80v1.70h-6.80ZM10.60 -56.20h15.30v1.70h-15.30ZM54.80 -56.20h8.50v1.70h-8.50ZM12.30 -57.90h13.60v1.70h-13.60ZM54.80 -57.90h10.20v1.70h-10.20ZM12.30 -59.60h15.30v1.70h-15.30ZM53.10 -59.60h11.90v1.70h-11.90ZM14.00 -61.30h13.60v1.70h-13.60ZM53.10 -61.30h11.90v1.70h-11.90ZM15.70 -63.00h13.60v1.70h-13.60ZM51.40 -63.00h13.60v1.70h-13.60ZM17.40 -64.70h13.60v1.70h-13.60ZM48.00 -64.70h17.00v1.70h-17.00ZM19.10 -66.40h15.30v1.70h-15.30ZM44.60 -66.40h22.10v1.70h-22.10ZM22.50 -68.10h34.00v1.70h-34.00ZM59.90 -68.10h6.80v1.70h-6.80ZM25.90 -69.80h27.20v1.70h-27.20ZM61.60 -69.80h5.10v1.70h-5.10ZM32.70 -71.50h13.60v1.70h-13.60Z"/><path transform="translate(65 0)" d="M7.60 -71.40L59.00 -71.40L59.00 -60.60L20.10 -60.60L20.10 -41.90L56.10 -41.90L56.10 -31.70L20.10 -31.70L20.10 -10.80L59.70 -10.80L59.70 -0.00L7.60 -0.00Z"/><path transform="translate(126.5 0)" d="M25.90 -0.10h20.40v1.70h-20.40ZM20.80 -1.80h32.30v1.70h-32.30ZM17.40 -3.50h18.70v1.70h-18.70ZM37.80 -3.50h18.70v1.70h-18.70ZM15.70 -5.20h15.30v1.70h-15.30ZM44.60 -5.20h15.30v1.70h-15.30ZM12.30 -6.90h15.30v1.70h-15.30ZM46.30 -6.90h15.30v1.70h-15.30ZM10.60 -8.60h15.30v1.70h-15.30ZM48.00 -8.60h17.00v1.70h-17.00ZM10.60 -10.30h15.30v1.70h-15.30ZM49.70 -10.30h17.00v1.70h-17.00ZM8.90 -12.00h15.30v1.70h-15.30ZM51.40 -12.00h17.00v1.70h-17.00ZM7.20 -13.70h17.00v1.70h-17.00ZM53.10 -13.70h17.00v1.70h-17.00ZM7.20 -15.40h17.00v1.70h-17.00ZM54.80 -15.40h17.00v1.70h-17.00ZM5.50 -17.10h18.70v1.70h-18.70ZM54.80 -17.10h17.00v1.70h-17.00ZM5.50 -18.80h18.70v1.70h-18.70ZM56.50 -18.80h17.00v1.70h-17.00ZM5.50 -20.50h17.00v1.70h-17.00ZM56.50 -20.50h18.70v1.70h-18.70ZM5.50 -22.20h17.00v1.70h-17.00ZM58.20 -22.20h17.00v1.70h-17.00ZM3.80 -23.90h18.70v1.70h-18.70ZM58.20 -23.90h18.70v1.70h-18.70ZM3.80 -25.60h18.70v1.70h-18.70ZM58.20 -25.60h18.70v1.70h-18.70ZM3.80 -27.30h20.40v1.70h-20.40ZM59.90 -27.30h18.70v1.70h-18.70ZM3.80 -29.00h20.40v1.70h-20.40ZM59.90 -29.00h18.70v1.70h-18.70ZM3.80 -30.70h20.40v1.70h-20.40ZM59.90 -30.70h18.70v1.70h-18.70ZM3.80 -32.40h20.40v1.70h-20.40ZM59.90 -32.40h20.40v1.70h-20.40ZM5.50 -34.10h18.70v1.70h-18.70ZM61.60 -34.10h18.70v1.70h-18.70ZM5.50 -35.80h18.70v1.70h-18.70ZM61.60 -35.80h18.70v1.70h-18.70ZM5.50 -37.50h18.70v1.70h-18.70ZM61.60 -37.50h18.70v1.70h-18.70ZM5.50 -39.20h20.40v1.70h-20.40ZM61.60 -39.20h18.70v1.70h-18.70ZM5.50 -40.90h20.40v1.70h-20.40ZM61.60 -40.90h18.70v1.70h-18.70ZM7.20 -42.60h18.70v1.70h-18.70ZM61.60 -42.60h18.70v1.70h-18.70ZM7.20 -44.30h18.70v1.70h-18.70ZM61.60 -44.30h18.70v1.70h-18.70ZM8.90 -46.00h18.70v1.70h-18.70ZM61.60 -46.00h18.70v1.70h-18.70ZM8.90 -47.70h18.70v1.70h-18.70ZM61.60 -47.70h18.70v1.70h-18.70ZM10.60 -49.40h17.00v1.70h-17.00ZM61.60 -49.40h18.70v1.70h-18.70ZM10.60 -51.10h18.70v1.70h-18.70ZM61.60 -51.10h18.70v1.70h-18.70ZM12.30 -52.80h17.00v1.70h-17.00ZM61.60 -52.80h18.70v1.70h-18.70ZM14.00 -54.50h17.00v1.70h-17.00ZM61.60 -54.50h17.00v1.70h-17.00ZM15.70 -56.20h15.30v1.70h-15.30ZM61.60 -56.20h17.00v1.70h-17.00ZM15.70 -57.90h17.00v1.70h-17.00ZM61.60 -57.90h15.30v1.70h-15.30ZM17.40 -59.60h17.00v1.70h-17.00ZM59.90 -59.60h17.00v1.70h-17.00ZM20.80 -61.30h15.30v1.70h-15.30ZM59.90 -61.30h15.30v1.70h-15.30ZM22.50 -63.00h15.30v1.70h-15.30ZM58.20 -63.00h15.30v1.70h-15.30ZM24.20 -64.70h15.30v1.70h-15.30ZM56.50 -64.70h15.30v1.70h-15.30ZM27.60 -66.40h15.30v1.70h-15.30ZM54.80 -66.40h15.30v1.70h-15.30ZM31.00 -68.10h35.70v1.70h-35.70ZM36.10 -69.80h27.20v1.70h-27.20ZM42.90 -71.50h13.60v1.70h-13.60Z"/><path transform="translate(210 0)" d="M6.80 -71.40L19.30 -71.40L19.30 -29.80Q19.30 -26.20 19.65 -22.50Q20.00 -18.80 21.65 -15.85Q23.30 -12.90 26.65 -11.00Q30.00 -9.10 36.10 -9.10Q42.20 -9.10 45.55 -11.00Q48.90 -12.90 50.55 -15.85Q52.20 -18.80 52.55 -22.50Q52.90 -26.20 52.90 -29.80L52.90 -71.40L65.40 -71.40L65.40 -25.70Q65.40 -18.80 63.30 -13.70Q61.20 -8.60 57.35 -5.15Q53.50 -1.70 48.10 -0.00Q42.70 1.70 36.10 1.70Q29.50 1.70 24.10 -0.00Q18.70 -1.70 14.85 -5.15Q11.00 -8.60 8.90 -13.70Q6.80 -18.80 6.80 -25.70Z"/><path transform="translate(281 0)" d="M7.60 -71.40L20.10 -71.40L20.10 -10.80L56.40 -10.80L56.40 -0.00L7.60 -0.00Z"/><g transform="translate(360.86 0)"><path transform="translate(0 0)" d="M15.80 -23.80Q15.80 -19.70 17.20 -16.80Q18.60 -13.90 21.10 -12.05Q23.60 -10.20 26.85 -9.35Q30.10 -8.50 33.90 -8.50Q38.00 -8.50 40.90 -9.45Q43.80 -10.40 45.60 -11.90Q47.40 -13.40 48.20 -15.35Q49.00 -17.30 49.00 -19.30Q49.00 -23.40 47.15 -25.35Q45.30 -27.30 43.10 -28.10Q39.30 -29.50 34.25 -30.75Q29.20 -32.00 21.80 -34.00Q17.20 -35.20 14.15 -37.15Q11.10 -39.10 9.30 -41.50Q7.50 -43.90 6.75 -46.60Q6.00 -49.30 6.00 -52.10Q6.00 -57.50 8.25 -61.45Q10.50 -65.40 14.20 -68.00Q17.90 -70.60 22.60 -71.85Q27.30 -73.10 32.10 -73.10Q37.70 -73.10 42.65 -71.65Q47.60 -70.20 51.35 -67.30Q55.10 -64.40 57.30 -60.15Q59.50 -55.90 59.50 -50.30L47.00 -50.30Q46.50 -57.20 42.30 -60.05Q38.10 -62.90 31.60 -62.90Q29.40 -62.90 27.10 -62.45Q24.80 -62.00 22.90 -60.95Q21.00 -59.90 19.75 -58.10Q18.50 -56.30 18.50 -53.60Q18.50 -49.80 20.85 -47.65Q23.20 -45.50 27.00 -44.40Q27.40 -44.30 30.15 -43.55Q32.90 -42.80 36.30 -41.90Q39.70 -41.00 42.95 -40.15Q46.20 -39.30 47.60 -38.90Q51.10 -37.80 53.70 -35.90Q56.30 -34.00 58.05 -31.55Q59.80 -29.10 60.65 -26.30Q61.50 -23.50 61.50 -20.70Q61.50 -14.70 59.05 -10.45Q56.60 -6.20 52.60 -3.50Q48.60 -0.80 43.50 0.45Q38.40 1.70 33.10 1.70Q27.00 1.70 21.60 0.20Q16.20 -1.30 12.20 -4.40Q8.20 -7.50 5.80 -12.35Q3.40 -17.20 3.30 -23.80Z"/><path transform="translate(61.8 0)" d="M6.80 -71.40L19.30 -71.40L19.30 -29.80Q19.30 -26.20 19.65 -22.50Q20.00 -18.80 21.65 -15.85Q23.30 -12.90 26.65 -11.00Q30.00 -9.10 36.10 -9.10Q42.20 -9.10 45.55 -11.00Q48.90 -12.90 50.55 -15.85Q52.20 -18.80 52.55 -22.50Q52.90 -26.20 52.90 -29.80L52.90 -71.40L65.40 -71.40L65.40 -25.70Q65.40 -18.80 63.30 -13.70Q61.20 -8.60 57.35 -5.15Q53.50 -1.70 48.10 -0.00Q42.70 1.70 36.10 1.70Q29.50 1.70 24.10 -0.00Q18.70 -1.70 14.85 -5.15Q11.00 -8.60 8.90 -13.70Q6.80 -18.80 6.80 -25.70Z"/><path transform="translate(129 -3)" d="M-3.00 -1.80h51.00v1.70h-51.00ZM-1.30 -3.50h56.10v1.70h-56.10ZM3.80 -5.20h28.90v1.70h-28.90ZM37.80 -5.20h22.10v1.70h-22.10ZM7.20 -6.90h20.40v1.70h-20.40ZM42.90 -6.90h18.70v1.70h-18.70ZM8.90 -8.60h18.70v1.70h-18.70ZM44.60 -8.60h20.40v1.70h-20.40ZM8.90 -10.30h18.70v1.70h-18.70ZM46.30 -10.30h20.40v1.70h-20.40ZM10.60 -12.00h17.00v1.70h-17.00ZM48.00 -12.00h20.40v1.70h-20.40ZM10.60 -13.70h17.00v1.70h-17.00ZM49.70 -13.70h18.70v1.70h-18.70ZM10.60 -15.40h17.00v1.70h-17.00ZM49.70 -15.40h20.40v1.70h-20.40ZM10.60 -17.10h18.70v1.70h-18.70ZM49.70 -17.10h20.40v1.70h-20.40ZM12.30 -18.80h17.00v1.70h-17.00ZM51.40 -18.80h18.70v1.70h-18.70ZM12.30 -20.50h17.00v1.70h-17.00ZM51.40 -20.50h18.70v1.70h-18.70ZM12.30 -22.20h17.00v1.70h-17.00ZM51.40 -22.20h18.70v1.70h-18.70ZM12.30 -23.90h17.00v1.70h-17.00ZM51.40 -23.90h18.70v1.70h-18.70ZM14.00 -25.60h17.00v1.70h-17.00ZM51.40 -25.60h18.70v1.70h-18.70ZM14.00 -27.30h17.00v1.70h-17.00ZM51.40 -27.30h18.70v1.70h-18.70ZM14.00 -29.00h17.00v1.70h-17.00ZM49.70 -29.00h18.70v1.70h-18.70ZM14.00 -30.70h17.00v1.70h-17.00ZM49.70 -30.70h18.70v1.70h-18.70ZM14.00 -32.40h18.70v1.70h-18.70ZM48.00 -32.40h18.70v1.70h-18.70ZM15.70 -34.10h17.00v1.70h-17.00ZM44.60 -34.10h18.70v1.70h-18.70ZM15.70 -35.80h44.20v1.70h-44.20ZM15.70 -37.50h37.40v1.70h-37.40ZM15.70 -39.20h39.10v1.70h-39.10ZM17.40 -40.90h17.00v1.70h-17.00ZM44.60 -40.90h15.30v1.70h-15.30ZM17.40 -42.60h17.00v1.70h-17.00ZM48.00 -42.60h17.00v1.70h-17.00ZM17.40 -44.30h17.00v1.70h-17.00ZM49.70 -44.30h17.00v1.70h-17.00ZM17.40 -46.00h17.00v1.70h-17.00ZM51.40 -46.00h18.70v1.70h-18.70ZM19.10 -47.70h17.00v1.70h-17.00ZM53.10 -47.70h17.00v1.70h-17.00ZM19.10 -49.40h17.00v1.70h-17.00ZM53.10 -49.40h18.70v1.70h-18.70ZM19.10 -51.10h17.00v1.70h-17.00ZM54.80 -51.10h18.70v1.70h-18.70ZM19.10 -52.80h17.00v1.70h-17.00ZM54.80 -52.80h18.70v1.70h-18.70ZM19.10 -54.50h18.70v1.70h-18.70ZM54.80 -54.50h18.70v1.70h-18.70ZM20.80 -56.20h17.00v1.70h-17.00ZM54.80 -56.20h20.40v1.70h-20.40ZM20.80 -57.90h17.00v1.70h-17.00ZM54.80 -57.90h20.40v1.70h-20.40ZM20.80 -59.60h17.00v1.70h-17.00ZM54.80 -59.60h18.70v1.70h-18.70ZM20.80 -61.30h18.70v1.70h-18.70ZM54.80 -61.30h18.70v1.70h-18.70ZM20.80 -63.00h18.70v1.70h-18.70ZM53.10 -63.00h20.40v1.70h-20.40ZM19.10 -64.70h20.40v1.70h-20.40ZM49.70 -64.70h22.10v1.70h-22.10ZM14.00 -66.40h56.10v1.70h-56.10ZM12.30 -68.10h54.40v1.70h-54.40ZM14.00 -69.80h44.20v1.70h-44.20Z"/><path transform="translate(209 0)" d="M0.60 -71.40L13.30 -71.40L26.20 -16.80L26.40 -16.80L40.80 -71.40L53.60 -71.40L67.60 -16.80L67.80 -16.80L81.10 -71.40L93.80 -71.40L74.10 -0.00L61.40 -0.00L47.10 -54.60L46.90 -54.60L32.30 -0.00L19.40 -0.00Z"/><path transform="translate(300 0)" d="M26.70 -71.40L40.00 -71.40L67.50 -0.00L54.10 -0.00L47.40 -18.90L18.90 -18.90L12.20 -0.00L-0.70 -0.00ZM22.30 -28.40L44.10 -28.40L33.40 -59.10L33.10 -59.10Z"/><path transform="translate(365 0)" d="M26.20 -28.00L-0.60 -71.40L13.90 -71.40L32.80 -39.40L51.40 -71.40L65.40 -71.40L38.70 -28.00L38.70 -0.00L26.20 -0.00Z"/></g></g></svg></h1><span id="view-subtitle" hidden>시간대별 이용량</span></div><div class="header-controls"><nav class="view-mode" aria-label="이용량 보기 방식"><button id="mode-hourly" type="button" aria-pressed="true">일별</button><button id="mode-weekday" type="button" aria-pressed="false">요일별</button><button id="mode-monthly" type="button" aria-pressed="false">월별</button></nav><div class="month-control"><span id="average-basis">일평균 기준</span><span class="select-wrap"><select id="month" aria-label="조회 월"></select></span></div></div></header>
 <aside aria-label="노선 선택"><div class="station-search"><div class="search-field"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.3"/></svg><input id="station-search" type="search" placeholder="역 검색" aria-label="역 검색" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="station-results" autocomplete="off" spellcheck="false"></div><div id="station-results" role="listbox" aria-label="역 검색 결과" hidden></div><div id="search-scrollbar" hidden aria-hidden="true"><div id="search-scroll-thumb"></div></div><p id="station-search-note" role="status" hidden></p></div><div class="legend-head"><h2 class="legend-title">노선</h2><button class="legend-reset" id="reset-lines">초기화</button></div><div id="legend"></div></aside>
 <div class="view-tools" aria-label="차트 확대 축소"><button id="zoom-out" aria-label="축소">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="확대">＋</button><button id="view-reset">전체 보기</button></div>
 <section id="detail" aria-label="선택한 역 상세 정보">
@@ -192,7 +209,7 @@ header.month-open{z-index:8}
 <div class="detail-section"><h3>하루의 이용 흐름</h3><div class="spark-wrap"><div id="spark-tip" class="spark-tip" role="tooltip" hidden></div><svg id="spark" preserveAspectRatio="none" viewBox="0 0 260 100" role="img" aria-label="시간대별 일평균 이용량"><path id="spark-area"/><path id="spark-line" fill="none"/><line id="spark-guide" y1="5" y2="95" stroke="#8fa7c9" stroke-dasharray="2 4"/><circle id="spark-dot" r="4" stroke="white" stroke-width="2"/></svg></div><div class="spark-labels"><span>06시 이전</span><span>12시</span><span>24시 이후</span></div><div class="stat-row"><span>가장 붐비는 시간</span><b id="peak-time"></b></div><div class="stat-row"><span>하루 이용 합계</span><b id="day-total"></b></div></div>
 <div class="detail-section comparison"><h3>노선별 이용량</h3><div id="line-breakdown"></div></div><div class="detail-facts"><div><span id="rank-label">같은 시간대 이용량 순위</span><strong id="station-rank">—</strong><small id="rank-base"></small></div><div><span id="share-label">하루 이용량 중 비중</span><strong id="station-share">—</strong></div></div>
 </section>
-<div id="station-hover-tip" role="tooltip" hidden></div>
+<div id="station-hover-tip" role="tooltip" hidden></div><div id="station-search-pin" aria-live="polite" hidden></div>
 <div class="transport" aria-label="시간 재생">
 <button id="play" type="button" aria-label="재생" aria-keyshortcuts="Space"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6Q8 4.6 8.9 5.2L19 11.2Q20 12 19 12.8L8.9 18.8Q8 19.4 8 18.4Z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="5" height="14" rx="1"/><rect x="14" y="5" width="5" height="14" rx="1"/></svg></button>
 <div class="timeline-wrap"><div class="track"><div id="fill"></div><span id="thumb"></span><input id="time" type="range" min="0" max="21" value="0" step="1" aria-label="시간대 선택"></div><div class="ticks"><span>운행 전</span><span>12:00</span><span>운행 후</span></div></div>
@@ -236,6 +253,7 @@ header.month-open{z-index:8}
   let closed=true, night=1, nightFrom=1, colorElapsed=2000, colorDuration=1000;
   let tide=0,tideFrom=0,tideTarget=0,tideElapsed=8400,tideMs=8400,foamFade=2500;
   let selected=null, activeLine=null, hovered=null, motionAge=0, layoutAwake=true, calmFor=0,lastChanging=0;
+  let clickedLine=null;
   let zoom=1,panX=0,panY=0,drag=null,gesture=null, last=performance.now();
   let sizeFactor=1, peakArea=1, packing=1, detailKey='', dirty=true;
   let layoutWorker=null,workerBusy=false,layoutToken=0,layoutJob=null;
@@ -271,7 +289,7 @@ header.month-open{z-index:8}
   let detailStation=by.get("서울역")||nodes[0];
 
   const searchInput=$('station-search'),searchResults=$('station-results');
-  let searchMatches=[],searchIndex=-1,searchSpotlight=null,searchNoteKey='',lastSearchQuery=null,searchKeyboardActive=false,searchArrowHeld=null;
+  let searchMatches=[],searchIndex=-1,searchSpotlight=null,searchSpotlightStarted=0,searchSpotlightAmount=0,searchNoteKey='',lastSearchQuery=null,searchKeyboardActive=false,searchArrowHeld=null;
   const searchKey=s=>s.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
   // Match Korean typing sequences across syllable boundaries (동댐 → 동대문).
   function hangulSearchKey(text){
@@ -316,7 +334,17 @@ header.month-open{z-index:8}
   searchResults.addEventListener('scroll',updateSearchScrollbar,{passive:true});addEventListener('resize',updateSearchScrollbar);
   function pickStation(n){
     if(![...n.lines].some(l=>enabled.has(l)))toggleLine(n.primary);
-    activeLine=null;selectStation(n);searchSpotlight=n;searchInput.value=n.name;closeSearch();searchInput.blur();dirty=true;
+    activeLine=null;selectStation(n);searchSpotlight=n;searchSpotlightStarted=performance.now();searchSpotlightAmount=1;searchInput.value=n.name;closeSearch();searchInput.blur();dirty=true;
+  }
+  function updateSearchPin(){
+    const n=searchSpotlight===selected?selected:null,tip=$('station-search-pin');
+    tip.hidden=!n||!!hovered||n.scale<.001||n.visibility<.05;if(tip.hidden)return;
+    tip.textContent=n.displayName||n.name;
+    const matrix=chart.getScreenCTM();if(!matrix){tip.hidden=true;return;}
+    const x=center.x+(n.x-center.x)*zoom+panX,y=center.y+(n.y-center.y-n.boundY)*zoom+panY;
+    const p=new DOMPoint(x,y).matrixTransform(matrix);
+    tip.hidden=p.x<0||p.x>innerWidth||p.y<0||p.y>innerHeight;
+    tip.style.left=clamp(p.x,tip.offsetWidth/2+8,innerWidth-tip.offsetWidth/2-8)+'px';tip.style.top=Math.max(tip.offsetHeight+8,p.y-8)+'px';
   }
   function updateSearchNote(){
     const n=selected===searchSpotlight?selected:null,key=(n?.name||'')+'|'+month;
@@ -357,7 +385,7 @@ header.month-open{z-index:8}
   for(let line=1;line<=lineCount;line++){
     const row=document.createElement('button');row.className='key';row.type='button';row.dataset.line=line;row.setAttribute('aria-pressed','true');row.setAttribute('aria-label',lineName(line)+' 숨기기');
     const dot=document.createElement('i');dot.className='dot';dot.style.setProperty('--dot',routeColor(line));const text=document.createElement('span');text.className='line-label';text.textContent=lineName(line);row.append(dot,text);$('legend').append(row);rows.push(row);
-    row.addEventListener('click',()=>toggleLine(line));row.addEventListener('pointerenter',()=>{activeLine=enabled.has(line)?line:null;dirty=true;});row.addEventListener('pointerleave',()=>{activeLine=null;dirty=true;});row.addEventListener('focus',()=>{activeLine=enabled.has(line)?line:null;dirty=true;});row.addEventListener('blur',()=>{activeLine=null;dirty=true;});
+    row.addEventListener('click',()=>toggleLine(line));row.addEventListener('pointerenter',()=>previewLine(line,true));row.addEventListener('pointermove',e=>{if(e.movementX||e.movementY)previewLine(line,true);});row.addEventListener('pointerleave',()=>{activeLine=null;dirty=true;});row.addEventListener('focus',()=>previewLine(line,false));row.addEventListener('blur',()=>{activeLine=null;dirty=true;});
   }
   for(const m of Object.keys(DATA.monthly)){const opt=document.createElement('option');opt.value=m;opt.textContent='2025년 '+Number(m.slice(-2))+'월';$('month').append(opt);}$('month').value=month;
   const monthSelect=$('month'),monthWrap=monthSelect.parentElement;
@@ -429,7 +457,7 @@ header.month-open{z-index:8}
     closed=false;tide=tideFrom=tideTarget=1;tideElapsed=tideMs;night=0;foamFade=2500;
     loadMonth(immediate);let longest=0;
     for(const n of nodes){
-      n.nightReturn=null;transfer(n,immediate);n.start=n.dataScale;
+      n.nightReturn=null;n.seekCompact=null;n.directSeek=false;transfer(n,immediate);n.start=n.dataScale;
       n.target=!n.hasData?42/Math.max(n.w,n.h)*sizeFactor:toScale(n,value(n));
       n.waveOpening=n.waveGrowWait=false;n.delay=n.seed*65+12*(n.primary-1);
       n.motionDuration=n.target>n.start?mix(540,630,n.seed):mix(450,530,n.seed);
@@ -446,7 +474,7 @@ header.month-open{z-index:8}
     closed=false;tide=tideFrom=tideTarget=1;tideElapsed=tideMs;night=0;foamFade=2500;
     loadMonth(immediate);let longest=0;
     for(const n of nodes){
-      n.nightReturn=null;transfer(n,immediate);n.start=n.dataScale;
+      n.nightReturn=null;n.seekCompact=null;n.directSeek=false;transfer(n,immediate);n.start=n.dataScale;
       n.target=!n.hasData?42/Math.max(n.w,n.h)*sizeFactor:toScale(n,value(n));
       n.waveOpening=n.waveGrowWait=false;n.delay=n.seed*65+12*(n.primary-1);
       n.motionDuration=n.target>n.start?mix(540,630,n.seed):mix(450,530,n.seed);
@@ -487,7 +515,7 @@ header.month-open{z-index:8}
     nightFrom=night;colorElapsed=immediate?2000:0;colorDuration=closed?1500:700;
     let longest=0;
     for(const n of nodes){
-      n.nightReturn=null;transfer(n,immediate);
+      n.nightReturn=null;n.seekCompact=null;n.directSeek=false;transfer(n,immediate);
       n.start=n.dataScale;n.target=closed?(23+n.seed*15)/Math.max(n.w,n.h)*sizeFactor:!n.hasData?42/Math.max(n.w,n.h)*sizeFactor:toScale(n,value(n));
       n.waveOpening=tideChanged&&!closed&&!direct&&!immediate;n.waveGrowWait=n.waveOpening;
       n.delay=closed?0:18*(n.line-1)+n.seed*65;
@@ -515,8 +543,16 @@ header.month-open{z-index:8}
   function updateClock(){const p=hour/finalStep*100;$('clock').textContent=label();$('time').value=hour;$('time').setAttribute('aria-valuetext',label());$('fill').style.width=p+'%';$('thumb').style.left=p+'%';}
   function setPlay(v){playing=v;$('play').classList.toggle('playing',v);$('play').setAttribute('aria-label',v?'일시 정지':'재생');dirty=true;}
   function togglePlay(){if(!playing&&hour===finalStep)choose(0);setPlay(!playing);}
+  function previewLine(line,intent){
+    // Clicking must expose the whole entrance animation. No timer restores emphasis.
+    if(clickedLine===line){
+      if(!intent||nodes.some(n=>n.motion<n.motionDuration+n.delay||n.visTime<n.visDuration+n.visDelay||n.nightReturn))return;
+    }
+    clickedLine=null;const next=enabled.has(line)?line:null;
+    if(activeLine!==next){activeLine=next;dirty=true;}
+  }
   function toggleLine(line){
-    enabled.has(line)?enabled.delete(line):enabled.add(line);activeLine=enabled.has(line)?line:null;
+    enabled.has(line)?enabled.delete(line):enabled.add(line);activeLine=null;clickedLine=line;
     for(const n of nodes){const target=n.inService&&[...n.lines].some(l=>enabled.has(l))?1:0;if(target!==n.visTarget){n.visFrom=n.visibility;n.visTarget=target;n.visTime=0;n.visDelay=target?n.seed*90+10*(n.line-1):0;n.visDuration=target?560:330;n.entering=!!target;n.contacts.clear();}transfer(n);}
     loadMonth();choose(hour);
     rows.forEach((r,i)=>{const on=enabled.has(i+1);r.classList.toggle('is-disabled',!on);r.setAttribute('aria-pressed',on);r.setAttribute('aria-label',lineName(i+1)+' '+(on?'숨기기':'표시'));});
@@ -526,17 +562,26 @@ header.month-open{z-index:8}
   $('reset-lines').addEventListener('click',()=>{for(let l=1;l<=lineCount;l++)if(!enabled.has(l))toggleLine(l);activeLine=null;dirty=true;});
   $('month').addEventListener('change',()=>{month=$('month').value;syncMonthControl();loadMonth();choose(hour);});
   let pendingSeek=null;
+  function compactSeekLayout(){
+    const active=nodes.filter(n=>n.visibility>.01&&n.visTarget>0);if(!active.length)return;
+    let before=0,after=0,minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    for(const n of active){before+=n.area*(n.start*n.visibility)**2;after+=n.area*(n.target*n.visibility)**2;minX=Math.min(minX,n.x);maxX=Math.max(maxX,n.x);minY=Math.min(minY,n.y);maxY=Math.max(maxY,n.y);}
+    if(!closed&&after>=before*.985)return;
+    const ratio=Math.min(1,Math.sqrt(after/Math.max(before,1))),cx=(minX+maxX)/2,cy=(minY+maxY)/2,started=performance.now();
+    for(const n of active){const rest=closed&&Number.isFinite(n.restX),k=sizeFactor/n.restFactor;
+      n.seekCompact={x:n.x,y:n.y,tx:center.x+(rest?n.restX*k:(n.x-cx)*ratio),ty:center.y+(rest?n.restY*k:(n.y-cy)*ratio),started,duration:closed?420:400};
+    }
+  }
   function seek(h){
     h=clamp(Math.round(h),0,finalStep);if(h===hour)return;
     choose(h,false,true);
     // Scrubbing follows the latest requested hour; playback keeps its original bounce.
     for(const n of nodes){
       n.waveOpening=n.waveGrowWait=false;n.delay=0;n.motion=0;
-      n.motionDuration=closed?180:n.target>n.start?160:130;
-      if(closed&&Number.isFinite(n.restX))n.nightReturn={x:n.x,y:n.y,age:0};
+      n.directSeek=true;n.motionDuration=closed?420:n.target>n.start?340:360;
       if(n.visTime<n.visDuration+n.visDelay){n.visDelay=0;n.visDuration=140;}
     }
-    detailKey='';updateDetail();
+    compactSeekLayout();detailKey='';updateDetail();
   }
   $('play').addEventListener('click',togglePlay);$('time').addEventListener('input',()=>{setPlay(false);pendingSeek=Number($('time').value);});
   const rates=[.75,1,1.5,2];
@@ -558,18 +603,22 @@ header.month-open{z-index:8}
   }
   $('spark').addEventListener('pointermove',e=>{if(!sparkState)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*260;sparkHover=clamp(Math.round((x-4)/252*(sparkState.series.length-1)),0,sparkState.series.length-1);sparkFocus(sparkHover,true);});
   $('spark').addEventListener('pointerleave',()=>{sparkHover=null;sparkFocus(mode!=='hourly'?hour:hour-1);});
-  function selectStation(n){if(selected===n&&n!==null)return;selected=n;if(n)detailStation=n;detailKey='';dirty=true;}
+  function selectStation(n){searchSpotlight=null;searchSpotlightAmount=0;dirty=true;if(selected===n&&n!==null)return;selected=n;if(n)detailStation=n;detailKey='';dirty=true;}
   $('detail-close').addEventListener('click',()=>selectStation(null));
+  function setDetailCount(text){
+    const el=$('detail-count'),pieces=String(text).split(',');el.replaceChildren(pieces[0]);
+    for(const part of pieces.slice(1)){const comma=document.createElement('span');comma.className='count-comma';comma.textContent=',';el.append(comma,part);}
+  }
   function updateDetail(){
     const n=selected||detailStation;if(!n)return;const key=mode+'|'+n.name+'|'+month+'|'+hour+'|'+[...enabled].join();if(key===detailKey)return;detailKey=key;
-    $('detail-name').textContent=n.displayName||n.name;$('detail-time').textContent=label();$('detail-count').textContent=closed?'—':n.hasData?fmt(value(n)):'—';$('count-unit').hidden=closed||!n.hasData;
+    $('detail-name').textContent=n.displayName||n.name;$('detail-time').textContent=label();setDetailCount(closed?'—':n.hasData?fmt(value(n)):'—');$('count-unit').hidden=closed||!n.hasData;
     $('detail-note').textContent=closed?'운행 전후의 정지 상태를 표현한 연출':n.hasData?Number(month.slice(-2))+'월 해당 시간대 일평균 승차·하차 합계':'시간대별 자료 미확보 · 위치와 연결만 표시';
     if(mode==='monthly'){
-      $('detail-count').textContent=!n.inService?'—':n.hasData?fmt(value(n)):'—';$('count-unit').hidden=!n.inService||!n.hasData;
+      setDetailCount(!n.inService?'—':n.hasData?fmt(value(n)):'—');$('count-unit').hidden=!n.inService||!n.hasData;
       $('detail-note').textContent=!n.inService?'2025년 6월 28일 개통 · 현재 선택한 달은 개통 전':!n.hasData?'자료 미확보 · 위치와 연결만 표시':n.openMonth===month?'6월 28일 개통 · 6월은 운행 3일치 합계를 30일로 나눈 하루 평균':'해당 월의 하루 평균 승차·하차 합계';
     }
     if(mode==='weekday')$('detail-note').textContent=n.hasData?'선택 월의 해당 요일 하루 평균 승차·하차 · 공휴일 포함':'요일별 자료 미확보 · 기존 월평균으로 대체하지 않음';
-    if(!n.inService){$('detail-count').textContent='—';$('count-unit').hidden=true;$('detail-note').textContent='2025년 6월 28일 개통 · 현재 선택한 달은 개통 전';}
+    if(!n.inService){setDetailCount('—');$('count-unit').hidden=true;$('detail-note').textContent='2025년 6월 28일 개통 · 현재 선택한 달은 개통 전';}
     $('detail-note').hidden=mode!=='weekday'&&n.inService&&n.hasData&&n.openMonth!==month;$('count-unit').textContent=mode!=='hourly'?'건 / 일':'건';
     $('detail-lines').replaceChildren();for(const l of [...n.lines].sort((a,b)=>a-b)){const dot=document.createElement('i');dot.style.background=routeColor(l);dot.title=lineName(l);dot.setAttribute('aria-label',lineName(l));$('detail-lines').append(dot);}const txt=document.createElement('span');txt.textContent=[...n.lines].sort((a,b)=>a-b).map(lineName).join(' · ');$('detail-lines').append(txt);
     const annual=mode==='monthly',weekly=mode==='weekday';
@@ -634,12 +683,17 @@ header.month-open{z-index:8}
   function physics(dt){
     if(!layoutAwake||workerBusy)return;motionAge+=dt;
     const active=nodes.filter(n=>n.scale>.0001);if(!active.length){layoutAwake=false;return;}
-    for(const n of active)updateGeometry(n);
+    for(const n of active){
+      if(n.seekCompact){const r=n.seekCompact,t=clamp((performance.now()-r.started)/r.duration,0,1),curve=1+2.3*(t-1)**3+1.3*(t-1)**2;
+        n.x=mix(r.x,r.tx,curve);n.y=mix(r.y,r.ty,curve);n.vx=n.vy=0;if(t===1)n.seekCompact=null;
+      }
+      updateGeometry(n);
+    }
     const bw=bounds.right-bounds.left,bh=bounds.bottom-bounds.top;
     // Stable geographic hints must not spread the whole cloud as its area grows.
     // Independent central gravity compacts space freed by shrinking stones.
     packing=.58;
-    const changing=nodes.some(n=>n.motion<n.motionDuration+n.delay||n.visTime<n.visDuration+n.visDelay);
+    const changing=nodes.some(n=>n.motion<n.motionDuration+n.delay||n.visTime<n.visDuration+n.visDelay||n.seekCompact);
     if(changing)lastChanging=motionAge;
     const step=dt/16.667, settling=changing?1:clamp(1-(motionAge-lastChanging)/240,0,1);
     for(const n of active){
@@ -727,20 +781,39 @@ header.month-open{z-index:8}
       pathPaint(ctx,n,g,level);ctx.fillStyle='#263c36';ctx.globalAlpha=n.hasData?1:.7;ctx.font='500 '+n.label.getAttribute('font-size')+'px Pretendard, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.displayName||n.name,+n.label.getAttribute('x'),+n.label.getAttribute('y'));ctx.globalAlpha=1;
       n.rasterExtent={w:w/scale,h:h/scale};n.rasterKey=key;return image;
     }
+    function refraction(x,y){
+      if(tideElapsed>=tideMs)return [0,0];
+      const distance=y-shoreY(x),weight=smooth((distance+2)/25)*(1-smooth((distance-65)/80));
+      if(weight<.005)return [0,0];
+      const slope=(shoreY(x+6)-shoreY(x-6))/12,normal=1/Math.hypot(slope,1);
+      const amplitude=W/innerWidth*2.4*weight*Math.sin(x*.021+distance*.075+tideElapsed*.0025);
+      return [-slope*normal*amplitude,normal*amplitude];
+    }
+    function drawRefracted(n,image,extent){
+      const distance=n.y-shoreY(n.x),reach=n.baseY*n.scale;
+      if(tideElapsed>=tideMs||distance+reach<0||distance-reach>145){c.drawImage(image,-extent.w/2,-extent.h/2,extent.w,extent.h);return;}
+      // Warp the existing sprite (including its station text), not the layout/hit geometry.
+      const strips=10,sourceStep=image.height/strips,destinationStep=extent.h/strips;
+      for(let i=0;i<strips;i++){
+        const y=-extent.h/2+i*destinationStep,shift=refraction(n.x,n.y+(y+destinationStep/2)*n.scale);
+        c.drawImage(image,0,i*sourceStep,image.width,sourceStep,-extent.w/2+shift[0]/n.scale,y+shift[1]/n.scale,extent.w,destinationStep+.15);
+      }
+    }
     function draw(){
       const nextDpr=Math.min(devicePixelRatio||1,1.5);
       if(width!==innerWidth||height!==innerHeight||dpr!==nextDpr){width=innerWidth;height=innerHeight;dpr=nextDpr;canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);}
       c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);
       const unit=width/W;c.setTransform(dpr*unit,0,0,dpr*unit,0,0);c.translate(center.x+panX,center.y+panY);c.scale(zoom,zoom);c.translate(-center.x,-center.y);
-      const spotlight=searchSpotlight===selected&&selected?.inService&&selected.visTarget>0,level=Math.round(tide*32);
-      for(const e of connections){if(!enabled.has(e.line))continue;const {a,b,bend:k}=e,dx=b.x-a.x,dy=b.y-a.y;c.globalAlpha=Math.min(a.visibility,b.visibility)*(spotlight?(a===selected||b===selected?.7:.045):activeLine===null||activeLine===e.line?.7:.07);c.strokeStyle=paint(e.line,level);c.lineWidth=clamp(Math.min(a.boundX+a.boundY,b.boundX+b.boundY)/60,.2,1.25);c.beginPath();c.moveTo(a.x,a.y);c.bezierCurveTo(a.x+dx*.33-dy*k,a.y+dy*.33+dx*k,a.x+dx*.67-dy*k,a.y+dy*.67+dx*k,b.x,b.y);c.stroke();}
+      const spotlight=searchSpotlight===selected&&selected?.inService&&selected.visTarget>0?searchSpotlightAmount:0,level=Math.round(tide*32);
+      for(const e of connections){if(!enabled.has(e.line))continue;const {a,b,bend:k}=e,dx=b.x-a.x,dy=b.y-a.y;c.globalAlpha=Math.min(a.visibility,b.visibility)*(spotlight?(a===selected||b===selected ? .7 : mix(.7,.12,spotlight)):activeLine===null||activeLine===e.line?.7:.07);c.strokeStyle=paint(e.line,level);c.lineWidth=clamp(Math.min(a.boundX+a.boundY,b.boundX+b.boundY)/60,.2,1.25);c.beginPath();c.moveTo(a.x,a.y);c.bezierCurveTo(a.x+dx*.33-dy*k,a.y+dy*.33+dx*k,a.x+dx*.67-dy*k,a.y+dy*.67+dx*k,b.x,b.y);c.stroke();}
       for(const n of nodes){
         // Raster owns visual transforms; the SVG semantics no longer trigger per-frame layout.
         if(n.scale<.0001)continue;
         const wet=Math.round(wetness(n)*32),g=geometry(n),image=sprite(n,wet,g),extent=n.rasterExtent;
-        c.save();c.translate(n.x,n.y);c.scale(n.scale,n.scale);c.globalAlpha=spotlight?(n===selected?1:.22):activeLine===null||n.lines.has(activeLine)?1:.12;
+        c.save();c.translate(n.x,n.y);c.scale(n.scale,n.scale);c.globalAlpha=spotlight?(n===selected?1:mix(1,.5,spotlight)):activeLine===null||n.lines.has(activeLine)?1:.12;
         if(hovered===n||selected===n)pathPaint(c,n,g,wet,true);
-        c.drawImage(image,-extent.w/2,-extent.h/2,extent.w,extent.h);
+        drawRefracted(n,image,extent);
+        const markerShift=refraction(n.x,n.y);c.translate(markerShift[0]/n.scale,markerShift[1]/n.scale);
         const diameter=Math.min(n.w,n.h)*.1;
         for(const marker of n.markers){if(marker.amount<.001)continue;c.beginPath();c.arc(marker.x,0,diameter/2*marker.amount,0,Math.PI*2);c.fillStyle=paint(marker.line,wet);c.fill();c.strokeStyle='white';c.lineWidth=+marker.el.getAttribute('stroke-width');c.stroke();}
         c.restore();
@@ -753,18 +826,18 @@ header.month-open{z-index:8}
   document.fonts.ready.then(()=>{fontRevision++;dirty=true;});
   function render(){
     if(performance.now()-(render.lastAt||0)<16)return;
-    chart.dataset.renderGap=(performance.now()-(render.lastAt||performance.now())).toFixed(1);render.lastAt=performance.now();
+    chart.dataset.renderGap=(performance.now()-(render.lastAt||performance.now())).toFixed(1);render.lastAt=performance.now();updateSearchPin();
     if(stoneRenderer){stoneRenderer.draw();for(let i=0;i<rows.length;i++)rows[i].style.opacity=activeLine===null||activeLine===i+1||!enabled.has(i+1)?'1':'.45';updateDetail();updateSearchNote();dirty=false;return;}
     for(const n of nodes){attr(n.group,'visibility',n.scale<.0001?'hidden':'visible');attr(n.group,'transform','translate('+n.x.toFixed(2)+' '+n.y.toFixed(2)+') scale('+n.scale.toFixed(5)+')');
-      const spotlight=searchSpotlight===selected&&selected?.inService&&selected.visTarget>0;
-      const opacity=spotlight?(n===selected?'1':'.22'):activeLine===null||n.lines.has(activeLine)?'1':'.12';if(n.lastOpacity!==opacity){n.group.style.opacity=opacity;n.lastOpacity=opacity;}
+      const spotlight=searchSpotlight===selected&&selected?.inService&&selected.visTarget>0?searchSpotlightAmount:0;
+      const opacity=spotlight?(n===selected?'1':String(mix(1,.5,spotlight))):activeLine===null||n.lines.has(activeLine)?'1':'.12';if(n.lastOpacity!==opacity){n.group.style.opacity=opacity;n.lastOpacity=opacity;}
       const level=Math.round(wetness(n)*32),color=paint(n.primary,level),key=n.primary+':'+level+':'+n.hasData;
       if(n.paintKey!==key){n.paintKey=key;attr(n.shape,'stroke',color);for(const stop of n.colorStops){attr(stop.el,'stop-color',restoredGradient(n.primary,level,stop.position));attr(stop.el,'stop-opacity',mix(mix(.99,.88,stop.position),1,level/32));}attr(n.shape,'fill-opacity',1);attr(n.label,'fill-opacity',n.hasData?1:.7);attr(n.shape,'stroke-dasharray',n.hasData?'none':'3 3');attr(n.halo,'fill',color);}
       attr(n.halo,'visibility',hovered===n||selected===n?'visible':'hidden');
       const d=Math.min(n.w,n.h)*.1;for(const m of n.markers){attr(m.el,'cx',m.x.toFixed(2));attr(m.el,'cy',0);attr(m.el,'r',(d/2*m.amount).toFixed(2));attr(m.el,'fill',paint(m.line,level));}
     }
     const level=Math.round(tide*32);
-    for(const e of connections){const {a,b,path}=e,dx=b.x-a.x,dy=b.y-a.y,k=e.bend;attr(path,'d','M'+a.x.toFixed(2)+' '+a.y.toFixed(2)+'C'+[a.x+dx*.33-dy*k,a.y+dy*.33+dx*k,a.x+dx*.67-dy*k,a.y+dy*.67+dx*k,b.x,b.y].map(v=>v.toFixed(2)).join(' '));attr(path,'stroke',paint(e.line,level));attr(path,'stroke-width',clamp(Math.min(a.boundX+a.boundY,b.boundX+b.boundY)/60,.2,1.25).toFixed(2));attr(path,'opacity',enabled.has(e.line)?Math.min(a.visibility,b.visibility)*(searchSpotlight===selected&&selected?.inService&&selected.visTarget>0?(a===selected||b===selected ? .7 : .045):activeLine===null||activeLine===e.line?.7:.07):0);}
+    for(const e of connections){const {a,b,path}=e,dx=b.x-a.x,dy=b.y-a.y,k=e.bend;attr(path,'d','M'+a.x.toFixed(2)+' '+a.y.toFixed(2)+'C'+[a.x+dx*.33-dy*k,a.y+dy*.33+dx*k,a.x+dx*.67-dy*k,a.y+dy*.67+dx*k,b.x,b.y].map(v=>v.toFixed(2)).join(' '));attr(path,'stroke',paint(e.line,level));attr(path,'stroke-width',clamp(Math.min(a.boundX+a.boundY,b.boundX+b.boundY)/60,.2,1.25).toFixed(2));attr(path,'opacity',enabled.has(e.line)?Math.min(a.visibility,b.visibility)*(searchSpotlight===selected&&selected?.inService&&selected.visTarget>0?(a===selected||b===selected ? .7 : mix(.7,.12,searchSpotlightAmount)):activeLine===null||activeLine===e.line?.7:.07):0);}
     for(let i=0;i<rows.length;i++)rows[i].style.opacity=activeLine===null||activeLine===i+1||!enabled.has(i+1)?'1':'.45';
     updateDetail();updateSearchNote();dirty=false;
   }
@@ -777,7 +850,7 @@ header.month-open{z-index:8}
       if(n.nightReturn){const r=n.nightReturn;r.age+=tdt;animating=true;if(!workerBusy){const t=ease(clamp(r.age/360,0,1)),k=sizeFactor/n.restFactor;n.x=mix(r.x,center.x+n.restX*k,t);n.y=mix(r.y,center.y+n.restY*k,t);n.vx=n.vy=0;if(t===1)n.nightReturn=null;}}
       if(n.waveGrowWait&&playing&&wetness(n)>=.85){n.waveGrowWait=false;n.motion=-240;}
       if(n.motion<n.motionDuration+n.delay){n.motion+=n.waveGrowWait||(n.waveOpening&&!playing)?0:tdt;const t=clamp((n.motion-n.delay)/n.motionDuration,0,1);
-        n.dataScale=closed?mix(n.start,n.target,smooth(t)):elasticSize(n.start,n.target,t);
+        n.dataScale=closed&&!n.directSeek?mix(n.start,n.target,smooth(t)):elasticSize(n.start,n.target,t);
         if(t===1)n.dataScale=n.target;animating=true;
       }
       if(n.visTime<n.visDuration+n.visDelay){n.visTime+=dt;const t=clamp((n.visTime-n.visDelay)/n.visDuration,0,1),v=n.visTarget===0?ease(t):1+2.4*(t-1)**3+1.4*(t-1)**2;n.visibility=Math.max(0,mix(n.visFrom,n.visTarget,v));if(t===1){n.visibility=n.visTarget;n.entering=false;}animating=true;}
@@ -823,7 +896,7 @@ header.month-open{z-index:8}
     const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
     if(!gl)return {resize(){},draw(){},reset(){}};
     function compile(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
-    const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,"precision highp float;varying vec2 uv;uniform vec2 res;uniform vec3 pointer;uniform float time,front,thin,dpr,settled;uniform sampler2D photo,shore;uniform sampler2D hull;uniform vec3 births;uniform vec2 origins[3];\nfloat blend(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}\nfloat hullDistance(vec2 p,int row){vec2 origin=row==0?origins[0]:row==1?origins[1]:origins[2];vec2 v=p-origin;float angle=fract(atan(v.y,v.x)/6.2831853+.5)*64.;float slot=floor(angle),y=(float(row)+.5)/3.;\n vec4 a=texture2D(hull,vec2((slot+.5)/64.,y)),b=texture2D(hull,vec2((mod(slot+1.,64.)+.5)/64.,y));\n float ra=(a.r*255.*256.+a.g*255.)/65535.*900.,rb=(b.r*255.*256.+b.g*255.)/65535.*900.;return length(v)-mix(ra,rb,fract(angle));}\nfloat edge(vec2 p){return hullDistance(p,2);}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n// Ordered square cells: activation changes, never the size or outline of a cell.\nfloat cluster(vec2 pixel){vec2 c=mod(floor(pixel),4.);float v;\n if(c.y<1.){v=c.x<1.?0.:c.x<2.?8.:c.x<3.?2.:10.;}\n else if(c.y<2.){v=c.x<1.?12.:c.x<2.?4.:c.x<3.?14.:6.;}\n else if(c.y<3.){v=c.x<1.?3.:c.x<2.?11.:c.x<3.?1.:9.;}\n else{v=c.x<1.?15.:c.x<2.?7.:c.x<3.?13.:5.;}\n return (v+.5)/16.;}\nvoid main(){\n float waveUnit=res.x/1600.;\n float pixelSize=waveUnit*(1600./384.)*.75;\n vec2 cellID=floor(vec2(uv.x,1.-uv.y)*res/pixelSize);\n vec2 screen=(cellID+.5)*pixelSize;\n float cursorDistance=length(screen-pointer.xy)/dpr;\n vec2 away=(screen-pointer.xy)/max(length(screen-pointer.xy),1.);\n float displacement=25.*exp(-pow((cursorDistance-72.)/49.5,2.))*pointer.z;\n vec2 fieldScreen=screen-away*displacement*dpr;\n float unit=min(res.x/900.,res.y/600.);vec2 p=fieldScreen/res.x*900.;\n vec2 grad=normalize(vec2(edge(p+vec2(1.,0.))-edge(p-vec2(1.,0.)),edge(p+vec2(0.,1.))-edge(p-vec2(0.,1.)))+vec2(.00001));\n vec2 waveP=screen/waveUnit;\n float offset=(texture2D(shore,vec2(clamp(waveP.x/1600.,0.,1.),.5)).r-.5)*256.;\n float shoreDistance=waveP.y-front-offset*(1600./384.)*thin;\n float wet=smoothstep(-12.,20.,shoreDistance);\n float wetGround=step(cluster(cellID+vec2(1.,2.)),smoothstep(-80.,100.,shoreDistance));\n float ripple=0.,phase=0.,fade=0.,nearest=10000.;\n for(int i=0;i<3;i++){float birth=i==0?births.x:i==1?births.y:births.z;float age=time-birth;\n  if(birth>=0.&&age>=0.){float d=hullDistance(p,i),travel=age*22.;float wavePhase=(d-travel)*.045;\n   float envelope=smoothstep(-2.,18.,d)*(1.-smoothstep(120.,310.,d));\n   float crest=abs(wavePhase)<1.5708?pow(max(0.,cos(wavePhase)),.8):0.;\n   float fragments=.60+.22*sin(p.x*.024+p.y*.017-time*.12)+.18*sin(p.y*.031-p.x*.014);\n   float emerging=smoothstep(0.,.9,age)*(1.-smoothstep(travel-2.,travel+6.,d));\n   ripple=max(ripple,crest*fragments*envelope*emerging*settled*wet*.72);\n   if(abs(d-travel)<nearest){nearest=abs(d-travel);phase=wavePhase;fade=envelope;}\n  }\n }\n vec2 q=vec2(screen.x/res.x,1.-screen.y/res.y)+vec2(grad.x,-grad.y)*sin(phase)*fade*settled*wet*.009;\n float aspect=(res.x/res.y)/(626./417.);\n q=(q-.5)*vec2(min(1.,aspect),min(1.,1./aspect))+.5;\n // Keep the sand's warm colour and broader depressions, without adding paper noise.\n vec3 sandRGB=texture2D(photo,q).rgb;\n float light=dot(sandRGB,vec3(.2126,.7152,.0722));\n // Sand shading is printed into the screen itself, not a photo with an overlay.\n vec3 dry=vec3(.970,.947,.886),water=vec3(.884,.918,.911);\n float hollow=1.-smoothstep(.72,.84,light);\n // Continuous tonal ground remains visible between local printed patches.\n vec3 paper=mix(dry,water,wetGround)-mix(vec3(.13,.11,.075),vec3(.10,.075,.045),wetGround)*hollow;\n float sandTone=smoothstep(.55,.95,hollow)*.23;\n float coverage=clamp((sandTone+ripple*.82)*.68,0.,.94);\n // Displace the existing field outward and clear its centre; never add a new ring.\n float clearCentre=1.-smoothstep(45.,97.5,cursorDistance);\n coverage*=1.-clearCentre*pointer.z;\n // Square atoms share the incoming tide's pixel scale. No circle-radius function.\n float ink=step(cluster(cellID),coverage);\n vec3 inkColor=mix(vec3(.67,.70,.63),vec3(.48,.65,.70),wetGround);\n // Every occupied cell uses identical opaque ink; only cell count fades outward.\n vec3 printedInk=mix(mix(dry,water,wetGround),inkColor,.53);\n vec3 color=mix(paper,printedInk,ink);\n gl_FragColor=vec4(color,1.);\n}"));gl.linkProgram(program);
+    const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,"precision highp float;varying vec2 uv;uniform vec2 res;uniform vec3 pointer;uniform float time,front,thin,dpr,settled;uniform sampler2D photo,shore;uniform sampler2D hull;uniform vec3 births;uniform vec2 origins[3];\nfloat blend(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}\nfloat hullDistance(vec2 p,int row){vec2 origin=row==0?origins[0]:row==1?origins[1]:origins[2];vec2 v=p-origin;float angle=fract(atan(v.y,v.x)/6.2831853+.5)*64.;float slot=floor(angle),y=(float(row)+.5)/3.;\n vec4 a=texture2D(hull,vec2((slot+.5)/64.,y)),b=texture2D(hull,vec2((mod(slot+1.,64.)+.5)/64.,y));\n float ra=(a.r*255.*256.+a.g*255.)/65535.*900.,rb=(b.r*255.*256.+b.g*255.)/65535.*900.;return length(v)-mix(ra,rb,fract(angle));}\nfloat edge(vec2 p){return hullDistance(p,2);}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n// Ordered square cells: activation changes, never the size or outline of a cell.\nfloat cluster(vec2 pixel){vec2 c=mod(floor(pixel),4.);float v;\n if(c.y<1.){v=c.x<1.?0.:c.x<2.?8.:c.x<3.?2.:10.;}\n else if(c.y<2.){v=c.x<1.?12.:c.x<2.?4.:c.x<3.?14.:6.;}\n else if(c.y<3.){v=c.x<1.?3.:c.x<2.?11.:c.x<3.?1.:9.;}\n else{v=c.x<1.?15.:c.x<2.?7.:c.x<3.?13.:5.;}\n return (v+.5)/16.;}\nvoid main(){\n float waveUnit=res.x/1600.;\n float pixelSize=waveUnit*(1600./384.)*.75;\n vec2 cellID=floor(vec2(uv.x,1.-uv.y)*res/pixelSize);\n vec2 screen=(cellID+.5)*pixelSize;\n float cursorDistance=length(screen-pointer.xy)/dpr;\n vec2 away=(screen-pointer.xy)/max(length(screen-pointer.xy),1.);\n float displacement=25.*exp(-pow((cursorDistance-72.)/49.5,2.))*pointer.z;\n vec2 fieldScreen=screen-away*displacement*dpr;\n float unit=min(res.x/900.,res.y/600.);vec2 p=fieldScreen/res.x*900.;\n vec2 grad=normalize(vec2(edge(p+vec2(1.,0.))-edge(p-vec2(1.,0.)),edge(p+vec2(0.,1.))-edge(p-vec2(0.,1.)))+vec2(.00001));\n vec2 waveP=screen/waveUnit;\n float offset=(texture2D(shore,vec2(clamp(waveP.x/1600.,0.,1.),.5)).r-.5)*256.;\n float shoreDistance=waveP.y-front-offset*(1600./384.)*thin;\n float wet=smoothstep(-12.,20.,shoreDistance);\n float wetGround=step(cluster(cellID+vec2(1.,2.)),smoothstep(-80.,100.,shoreDistance));\n // Broad travelling fronts share the incoming tide's shoreline profile.\n // The pebble hull is a clear exclusion zone, not the origin of radial rings.\n float clearance=smoothstep(10.,22.,edge(p));\n float bend=offset*(900./384.)*thin;\n // Three non-periodic fronts have independent spacing, curvature and broken lengths.\n float travel=p.y+time*40.;\n float warp=19.*sin(p.x*.011-time*.48)+8.*sin(p.x*.025+time*.72);\n float phase=travel*.044+1.35*sin(travel*.010+p.x*.004-time*.12);\n phase+=(warp-bend)*.045;\n float thickness=.32+.16*sin(p.x*.014+travel*.017+time*.18);\n // Feather the crest with coverage, keeping every occupied pixel opaque.\n float edgeNoise=sin(p.x*.103+p.y*.079-time*.31)*sin(p.x*.057-p.y*.091+time*.23);\n float crest=pow(smoothstep(thickness-.16+edgeNoise*.055,.98,cos(phase)),1.55);\n float fragments=smoothstep(-.48,.48,sin(p.x*.008+travel*.019-time*.32)+.48*sin(p.x*.024-travel*.009+time*.27));\n float arrival=smoothstep(0.,1.4,time);\n float ripple=crest*(.20+.80*fragments)*.52*clearance*settled*wet*arrival;\n float fade=crest*clearance;\n vec2 q=vec2(screen.x/res.x,1.-screen.y/res.y)+vec2(grad.x,-grad.y)*sin(phase)*fade*settled*wet*.009;\n float aspect=(res.x/res.y)/(626./417.);\n q=(q-.5)*vec2(min(1.,aspect),min(1.,1./aspect))+.5;\n // Keep the sand's warm colour and broader depressions, without adding paper noise.\n vec3 sandRGB=texture2D(photo,q).rgb;\n float light=dot(sandRGB,vec3(.2126,.7152,.0722));\n // Sand shading is printed into the screen itself, not a photo with an overlay.\n vec3 dry=vec3(.970,.947,.886),water=vec3(.884,.918,.911);\n float hollow=1.-smoothstep(.72,.84,light);\n // Continuous tonal ground remains visible between local printed patches.\n vec3 paper=mix(dry,water,wetGround)-mix(vec3(.13,.11,.075),vec3(.10,.075,.045),wetGround)*hollow;\n float sandTone=0.; // Keep continuous sand shading; remove the stationary pixel columns.\n float coverage=clamp((sandTone+ripple*.82)*.68,0.,.94);\n // Displace the existing field outward and clear its centre; never add a new ring.\n float clearCentre=1.-smoothstep(45.,97.5,cursorDistance);\n coverage*=1.-clearCentre*pointer.z;\n // Square atoms share the incoming tide's pixel scale. No circle-radius function.\n float ink=step(cluster(cellID),coverage);\n vec3 inkColor=mix(vec3(.67,.70,.63),vec3(.48,.65,.70),wetGround);\n // Every occupied cell uses identical opaque ink; only cell count fades outward.\n vec3 printedInk=mix(mix(dry,water,wetGround),inkColor,.53);\n vec3 color=mix(paper,printedInk,ink);\n gl_FragColor=vec4(color,1.);\n}"));gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
     const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
     const location=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,2,gl.FLOAT,false,0,0);
@@ -862,7 +935,7 @@ header.month-open{z-index:8}
       cursor.x+=(cursor.tx-cursor.x)*follow;cursor.y+=(cursor.ty-cursor.y)*follow;cursor.amount+=((cursor.inside?1:0)-cursor.amount)*follow;
       if(wasClosed&&!closed)reset(tide===1&&!playing);if(hour!==lastHour&&tide===1&&!playing)reset(true);lastHour=hour;wasClosed=closed;
       if(playing&&!closed&&tide>.80){clock+=dt/1000*rate;if(clock>=nextBirth){emit();nextBirth=clock+6.35;lastHull=now;}
-        else if(births[2]>=0&&clock-births[2]<1.8&&now-lastHull>120){capture(2);lastHull=now;}}
+        else if(births[2]>=0&&now-lastHull>100){capture(2);lastHull=now;}}
       const viewTransform=water.style.transform;if(canvas.style.transform!==viewTransform){canvas.style.transformOrigin='0 0';canvas.style.transform=viewTransform;lastPaint=-100;}
       if(now-lastPaint<33||(!playing&&!layoutAwake&&moved<.001&&lastPaint>=0&&lastWater>=0))return;lastPaint=now;
       for(let i=0;i<48;i++){const x=i/47*W,offset=(shore.curves[state.frame][i]*flowThin(x,state)/state.thin+flowOffset(x,state)/(W/384)/state.thin);curve[i*4]=Math.round(clamp(offset/256+.5,0,1)*255);curve[i*4+3]=255;}
@@ -900,7 +973,8 @@ header.month-open{z-index:8}
   }
   loadMonth();for(const n of nodes)transfer(n,true);resize(true);choose(0,true);
   for(let i=0;i<6;i++)physics(16);for(const n of nodes){n.restX=n.x-center.x;n.restY=n.y-center.y;n.restFactor=sizeFactor;}render();startLayoutWorker();
-  function tick(dt){if(pendingSeek!==null){const h=pendingSeek;pendingSeek=null;seek(h);}if(playing||layoutAwake||tideElapsed<tideMs)motion(clamp(dt,0,250));if(dirty||layoutAwake)render();}
+  function advanceSearchSpotlight(){if(searchSpotlightAmount>0){const t=clamp((performance.now()-searchSpotlightStarted-1000)/450,0,1);searchSpotlightAmount=1-t*t*(3-2*t);dirty=true;}}
+  function tick(dt){advanceSearchSpotlight();if(pendingSeek!==null){const h=pendingSeek;pendingSeek=null;seek(h);}if(playing||layoutAwake||tideElapsed<tideMs)motion(clamp(dt,0,250));if(dirty||layoutAwake)render();}
   // Opt-in diagnostics use the same production path. No automatic playback or hidden test mode.
   const perfFlags=new URLSearchParams(location.search);
   const perfVisible=perfFlags.has('perf');
