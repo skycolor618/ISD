@@ -13,7 +13,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}button,sele
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
 button{border:0;background:none}button:disabled{cursor:default;opacity:.4}[hidden]{display:none!important}
 #scene{position:relative;width:100%;height:100%;isolation:isolate;background:#f6f3e9}
-#water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #chart{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:default}
 .line{fill:none;stroke-linecap:round;pointer-events:none}
 .stone{cursor:pointer;transition:opacity .18s ease;outline:none}.stone:focus-visible .halo{visibility:visible}
@@ -138,19 +138,34 @@ aside[aria-label="노선 선택"]{left:36px;top:126px;bottom:126px;width:166px;t
 .count{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;row-gap:8px}.count small{margin-left:0}#peer-comparison{margin-left:auto;display:inline-flex;flex-direction:column;align-self:center;align-items:flex-end;gap:3px;font-size:9px;line-height:1.3;letter-spacing:0;color:var(--muted)}#peer-change{font-size:12px;font-weight:550;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* Balanced scrollbar spacing: 4px on both sides of the search thumb. */
-#station-results{padding-right:11px}#search-scrollbar{right:0}
+#station-results{padding-right:3px}#station-results.has-scroll{padding-right:11px}#search-scrollbar{right:0}
 /* 3px detail thumb with 6px of space on each side. */
 #detail{padding-right:24px;overflow-y:scroll;scrollbar-gutter:stable;background:rgba(255,255,250,.38);scrollbar-width:auto;scrollbar-color:rgba(80,98,103,.28) transparent}
 #detail::-webkit-scrollbar{width:24px}#detail::-webkit-scrollbar-track{background:transparent;margin-block:12px}#detail::-webkit-scrollbar-thumb{background:rgba(80,98,103,.28);border:10.5px solid transparent;background-clip:padding-box;border-radius:16px}#detail::-webkit-scrollbar-thumb:hover{background-color:rgba(80,98,103,.40)}
 
 aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[aria-label="노선 선택"]{bottom:91px}}
+
+#detail .is-placeholder{opacity:.32}
+#detail-count.is-placeholder{display:inline-block;transform:scaleY(.55);transform-origin:center}
+
+.month-control .select-wrap:after{display:none}
+#month-trigger{font-size:11px;padding:11px 31px 11px 12px;border-radius:9px;background:rgba(255,255,252,.58);text-align:left;position:relative;min-width:112px}
+#month-trigger:after{content:'';position:absolute;right:13px;top:calc(50% - 4px);width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
+#month-menu{position:absolute;right:0;top:calc(100% + 5px);width:100%;min-width:112px;max-height:calc(100svh - 125px);overflow-y:auto;padding:3px;border:0;border-radius:10px;background:rgba(255,255,250,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px #344c5012;scrollbar-width:thin;scrollbar-color:rgba(80,98,103,.28) transparent;z-index:7}
+#month-menu button{display:block;width:100%;padding:8px 10px;text-align:left;font-size:11px;border:0;border-radius:7px;outline:none;box-shadow:none}
+#month-menu button.is-active{background:rgba(170,179,180,.20)}
+#month-menu button[aria-selected=true]{font-weight:600}
+#month-menu::-webkit-scrollbar{width:4px}#month-menu::-webkit-scrollbar-thumb{background:rgba(80,98,103,.28);border-radius:4px}
+@media(max-width:600px){#month-trigger{font-size:10px;padding:8px 26px 8px 9px;min-width:102px}#month-menu{min-width:102px}}
+
+header.month-open{z-index:8}
 </style>
 </head>
 <body>
 <main id="scene" aria-label="서울 지하철 시간대별 이용량 ver.2">
 <canvas id="water" aria-hidden="true"></canvas>
 <svg id="chart" viewBox="0 0 2016 1260" aria-label="역별 이용량 자갈 차트"><defs id="paint"><clipPath id="plot-clip"><rect id="clip-rect"/></clipPath></defs><g id="clipped"><g id="viewport"><g id="edges"></g><g id="stones"></g></g></g></svg>
-<header><div class="context"><small>SEOUL SUBWAY OBSERVATIONS</small><h1>SEOUL <span>SUBWAY</span></h1><span id="view-subtitle" hidden>시간대별 이용량</span></div><div class="header-controls"><nav class="view-mode" aria-label="이용량 보기 방식"><button id="mode-hourly" type="button" aria-pressed="true">일별</button><button id="mode-weekday" type="button" aria-pressed="false">요일별</button><button id="mode-monthly" type="button" aria-pressed="false">월별</button></nav><label class="month-control"><span id="average-basis">일평균 기준</span><span class="select-wrap"><select id="month" aria-label="조회 월"></select></span></label></div></header>
+<header><div class="context"><small>SEOUL SUBWAY OBSERVATIONS</small><h1>SEOUL <span>SUBWAY</span></h1><span id="view-subtitle" hidden>시간대별 이용량</span></div><div class="header-controls"><nav class="view-mode" aria-label="이용량 보기 방식"><button id="mode-hourly" type="button" aria-pressed="true">일별</button><button id="mode-weekday" type="button" aria-pressed="false">요일별</button><button id="mode-monthly" type="button" aria-pressed="false">월별</button></nav><div class="month-control"><span id="average-basis">일평균 기준</span><span class="select-wrap"><select id="month" aria-label="조회 월"></select></span></div></div></header>
 <aside aria-label="노선 선택"><div class="station-search"><div class="search-field"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.3"/></svg><input id="station-search" type="search" placeholder="역 검색" aria-label="역 검색" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="station-results" autocomplete="off" spellcheck="false"></div><div id="station-results" role="listbox" aria-label="역 검색 결과" hidden></div><div id="search-scrollbar" hidden aria-hidden="true"><div id="search-scroll-thumb"></div></div><p id="station-search-note" role="status" hidden></p></div><div class="legend-head"><h2 class="legend-title">노선</h2><button class="legend-reset" id="reset-lines">초기화</button></div><div id="legend"></div></aside>
 <div class="view-tools" aria-label="차트 확대 축소"><button id="zoom-out" aria-label="축소">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="확대">＋</button><button id="view-reset">전체 보기</button></div>
 <section id="detail" aria-label="선택한 역 상세 정보">
@@ -188,6 +203,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   const fmt=n=>Math.round(n).toLocaleString('ko-KR');
   const formatHour=h=>(h%24<12?'AM':'PM')+' '+(h%12||12)+':00';
   const hourFinalStep=DATA.labels.length+1, monthKeys=Object.keys(DATA.monthly).sort(), lineCount=DATA.colors.length, enabled=new Set(Array.from({length:lineCount},(_,i)=>i+1));
+  const routeColor=l=>DATA.colors[l-1];
   const lineName=l=>DATA.lineNames?.[l-1]||l+'호선';
   const stops=[[0,22],[300,30],[1000,50],[2000,70],[5000,104],[10000,132],[15000,150],[20000,162],[22000,166]];
   function diameter(v){for(let i=1;i<stops.length;i++){const [lo,a]=stops[i-1],[hi,b]=stops[i];if(v<=hi)return Math.sqrt(a*a+(b*b-a*a)*Math.max(0,v-lo)/(hi-lo));}return 166;}
@@ -237,7 +253,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   let detailStation=by.get("서울역")||nodes[0];
 
   const searchInput=$('station-search'),searchResults=$('station-results');
-  let searchMatches=[],searchIndex=-1,searchSpotlight=null,searchNoteKey='',lastSearchQuery=null,searchKeyboardActive=false;
+  let searchMatches=[],searchIndex=-1,searchSpotlight=null,searchNoteKey='',lastSearchQuery=null,searchKeyboardActive=false,searchArrowHeld=null;
   const searchKey=s=>s.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
   // Match Korean typing sequences across syllable boundaries (동댐 → 동대문).
   function hangulSearchKey(text){
@@ -248,7 +264,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   const stationSearchForms=new Map(nodes.map(n=>[n,hangulSearchKey(n.name)]));
   function closeSearch(){searchKeyboardActive=false;searchResults.scrollTop=0;searchResults.hidden=true;$('search-scrollbar').hidden=true;searchInput.setAttribute('aria-expanded','false');searchInput.removeAttribute('aria-activedescendant');searchIndex=-1;}
   function findStations(){
-    const q=searchKey(searchInput.value);if(q===lastSearchQuery&&!searchResults.hidden)return;lastSearchQuery=q;searchKeyboardActive=false;searchResults.scrollTop=0;searchResults.replaceChildren();searchMatches=[];searchIndex=-1;
+    const q=searchKey(searchInput.value);if(q===lastSearchQuery&&!searchResults.hidden)return;lastSearchQuery=q;searchResults.classList.remove('has-scroll');searchKeyboardActive=false;searchResults.scrollTop=0;searchResults.replaceChildren();searchMatches=[];searchIndex=-1;
     if(!q){closeSearch();return;}
     const query=q.endsWith('역')&&q.length>1?q.slice(0,-1):q;
     const typingQuery=hangulSearchKey(query);
@@ -259,7 +275,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     for(const [i,n] of searchMatches.entries()){
       const b=document.createElement('button');b.type='button';b.className='station-result';b.id='station-result-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
       const dots=document.createElement('span');dots.className='station-result-dots';dots.setAttribute('aria-label',[...n.lines].map(lineName).join(', '));
-      for(const l of [...n.lines].sort((a,b)=>a-b)){const dot=document.createElement('i');dot.style.background=DATA.colors[l-1];dots.append(dot);}
+      for(const l of [...n.lines].sort((a,b)=>a-b)){const dot=document.createElement('i');dot.style.background=routeColor(l);dots.append(dot);}
       const name=document.createElement('span');name.className='station-result-name';name.textContent=n.name;b.append(dots,name);
       if(!n.inService){const note=document.createElement('small');note.textContent='2025년 6월 개통';b.append(note);}
       b.addEventListener('pointermove',e=>{if(!e.movementX&&!e.movementY)return;searchKeyboardActive=false;searchIndex=i;for(const [j,row] of [...searchResults.children].entries())row.setAttribute('aria-selected',j===i);searchInput.setAttribute('aria-activedescendant',b.id);});
@@ -270,7 +286,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   }
   function updateSearchScrollbar(){
     const rail=$('search-scrollbar'),thumb=$('search-scroll-thumb'),view=searchResults.clientHeight,total=searchResults.scrollHeight;
-    rail.hidden=searchResults.hidden||total<=view+1;if(rail.hidden)return;
+    rail.hidden=searchResults.hidden||total<=view+1;searchResults.classList.toggle('has-scroll',!rail.hidden);if(rail.hidden)return;
     const height=Math.max(1,view-12),size=Math.max(22,height*view/total);
     rail.style.top=(searchResults.offsetTop+6)+'px';rail.style.height=height+'px';thumb.style.height=size+'px';thumb.style.transform='translateY('+(searchResults.scrollTop/(total-view)*(height-size))+'px)';
   }
@@ -291,10 +307,14 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     $('station-search-note').textContent=n&&!n.inService?'2025년 6월 개통 · 선택한 달은 개통 전이에요':'';
   }
   searchInput.addEventListener('input',findStations);searchInput.addEventListener('focus',findStations);searchInput.addEventListener('compositionend',findStations);
+  searchInput.addEventListener('keyup',e=>{if(e.key===searchArrowHeld)searchArrowHeld=null;});
+  searchInput.addEventListener('blur',()=>{searchArrowHeld=null;});
   searchInput.addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
     if(e.key==='Escape'){closeSearch();return;}
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      e.preventDefault();if(searchResults.hidden)findStations();if(!searchMatches.length)return;
+      e.preventDefault();if(searchArrowHeld===e.key&&!e.repeat)return;searchArrowHeld=e.key;
+      if(searchResults.hidden)findStations();if(!searchMatches.length)return;
       searchIndex=!searchKeyboardActive||searchIndex<0?(e.key==='ArrowDown'?0:searchMatches.length-1):(searchIndex+(e.key==='ArrowDown'?1:-1)+searchMatches.length)%searchMatches.length;
       searchKeyboardActive=true;
       [...searchResults.children].forEach((b,i)=>b.setAttribute('aria-selected',i===searchIndex));
@@ -318,10 +338,26 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   const weekdayPeakArea=Math.max(...Object.values(DATA.weekdays).flatMap(m=>Array.from({length:7},(_,h)=>nodes.reduce((area,n)=>{const v=Object.values(m[n.name]||{}).reduce((sum,a)=>sum+a[h],0);return area+Math.PI*(diameter(v/10)*1.13/2)**2;},0))));
   for(let line=1;line<=lineCount;line++){
     const row=document.createElement('button');row.className='key';row.type='button';row.dataset.line=line;row.setAttribute('aria-pressed','true');row.setAttribute('aria-label',lineName(line)+' 숨기기');
-    const dot=document.createElement('i');dot.className='dot';dot.style.setProperty('--dot',DATA.colors[line-1]);const text=document.createElement('span');text.className='line-label';text.textContent=lineName(line);row.append(dot,text);$('legend').append(row);rows.push(row);
+    const dot=document.createElement('i');dot.className='dot';dot.style.setProperty('--dot',routeColor(line));const text=document.createElement('span');text.className='line-label';text.textContent=lineName(line);row.append(dot,text);$('legend').append(row);rows.push(row);
     row.addEventListener('click',()=>toggleLine(line));row.addEventListener('pointerenter',()=>{activeLine=enabled.has(line)?line:null;dirty=true;});row.addEventListener('pointerleave',()=>{activeLine=null;dirty=true;});row.addEventListener('focus',()=>{activeLine=enabled.has(line)?line:null;dirty=true;});row.addEventListener('blur',()=>{activeLine=null;dirty=true;});
   }
   for(const m of Object.keys(DATA.monthly)){const opt=document.createElement('option');opt.value=m;opt.textContent='2025년 '+Number(m.slice(-2))+'월';$('month').append(opt);}$('month').value=month;
+  const monthSelect=$('month'),monthWrap=monthSelect.parentElement;
+  monthSelect.hidden=true;monthSelect.setAttribute('aria-hidden','true');monthSelect.tabIndex=-1;
+  const monthButton=document.createElement('button'),monthMenu=document.createElement('div');
+  monthButton.id='month-trigger';monthButton.type='button';monthButton.setAttribute('aria-label','조회 월');monthButton.setAttribute('aria-haspopup','listbox');monthButton.setAttribute('aria-expanded','false');monthButton.setAttribute('aria-controls','month-menu');
+  monthMenu.id='month-menu';monthMenu.setAttribute('role','listbox');monthMenu.setAttribute('aria-label','조회 월 목록');monthMenu.hidden=true;
+  monthWrap.append(monthButton,monthMenu);let monthActive=0;
+  function syncMonthControl(){monthButton.textContent='2025년 '+Number(month.slice(-2))+'월';for(const [i,b] of [...monthMenu.children].entries())b.setAttribute('aria-selected',monthKeys[i]===month);}
+  function closeMonthMenu(){document.querySelector('header').classList.remove('month-open');monthMenu.hidden=true;monthButton.setAttribute('aria-expanded','false');monthButton.removeAttribute('aria-activedescendant');}
+  function focusMonth(index){monthActive=clamp(index,0,monthKeys.length-1);for(const [i,b] of [...monthMenu.children].entries())b.classList.toggle('is-active',i===monthActive);const b=monthMenu.children[monthActive];monthButton.setAttribute('aria-activedescendant',b.id);b.scrollIntoView({block:'nearest'});}
+  function openMonthMenu(){document.querySelector('header').classList.add('month-open');monthMenu.hidden=false;monthButton.setAttribute('aria-expanded','true');focusMonth(monthKeys.indexOf(month));}
+  function pickMonth(index){monthSelect.value=monthKeys[index];monthSelect.dispatchEvent(new Event('change'));syncMonthControl();closeMonthMenu();monthButton.focus();}
+  for(const [i,m] of monthKeys.entries()){const b=document.createElement('button');b.type='button';b.id='month-option-'+i;b.setAttribute('role','option');b.tabIndex=-1;b.textContent=Number(m.slice(-2))+'월';b.addEventListener('pointermove',e=>{if(e.movementX||e.movementY)focusMonth(i);});b.addEventListener('click',()=>pickMonth(i));monthMenu.append(b);}
+  monthButton.addEventListener('click',()=>monthMenu.hidden?openMonthMenu():closeMonthMenu());
+  monthWrap.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Escape'){closeMonthMenu();monthButton.focus();return;}if(e.key==='Tab'){closeMonthMenu();return;}if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();if(monthMenu.hidden){openMonthMenu();return;}focusMonth(e.key==='Home'?0:e.key==='End'?11:(monthActive+(e.key==='ArrowDown'?1:-1)+12)%12);}else if((e.key==='Enter'||e.key===' ')&&!monthMenu.hidden){e.preventDefault();pickMonth(monthActive);}});
+  document.addEventListener('pointerdown',e=>{if(!monthWrap.contains(e.target))closeMonthMenu();});
+  syncMonthControl();
   $('source-scope').textContent='2025년 · '+lineCount+'개 노선 · '+nodes.length+'개 역';
   const label=()=>mode==='weekday'?weekdays[hour]:mode==='monthly'?'2025년 '+Number(month.slice(-2))+'월':hour===0?'운행 전':hour===finalStep?'운행 후':hour===1?'AM 6:00 이전':hour===finalStep-1?'AM 12:00 이후':formatHour(hour+4);
   const value=(n,h=hour)=>mode==='weekday'?n.values[h]||0:mode==='monthly'?n.values.reduce((sum,v)=>sum+v,0):h===0||h===finalStep?0:n.values[h-1];
@@ -371,7 +407,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     n.visDuration=target?650:330;n.entering=!!target;n.contacts.clear();
   }
   function chooseMonthly(step,immediate=false,direct=false){
-    hour=monthlyStep=clamp(Math.round(step),0,11);month=monthKeys[hour];$('month').value=month;
+    hour=monthlyStep=clamp(Math.round(step),0,11);month=monthKeys[hour];$('month').value=month;syncMonthControl();
     closed=false;tide=tideFrom=tideTarget=1;tideElapsed=tideMs;night=0;foamFade=2500;
     loadMonth(immediate);let longest=0;
     for(const n of nodes){
@@ -405,7 +441,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     cycleMs=longest+holdMs;elapsed=0;detailKey='';wake();updateClock();lastWater=-100;
   }
   function setMode(next){
-    if(next===mode)return;setPlay(false);
+    if(next===mode)return;setPlay(false);closeMonthMenu();
     if(mode==='hourly')hourlyState={month,hour};
     mode=next;sparkHover=null;
     finalStep=mode==='monthly'?11:mode==='weekday'?6:hourFinalStep;
@@ -420,7 +456,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     resize(false);
     if(mode==='monthly')chooseMonthly(monthlyStep);
     else if(mode==='weekday')chooseWeekday(weekdayStep);
-    else{month=hourlyState.month;$('month').value=month;loadMonth();choose(hourlyState.hour,false,true);}
+    else{month=hourlyState.month;$('month').value=month;syncMonthControl();loadMonth();choose(hourlyState.hour,false,true);}
   }
   for(const name of ['hourly','weekday','monthly'])$('mode-'+name).addEventListener('click',()=>setMode(name));
   function choose(h,immediate=false,direct=false){
@@ -470,7 +506,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     $('empty').hidden=enabled.size!==0;detailKey='';wake();
   }
   $('reset-lines').addEventListener('click',()=>{for(let l=1;l<=lineCount;l++)if(!enabled.has(l))toggleLine(l);activeLine=null;dirty=true;});
-  $('month').addEventListener('change',()=>{month=$('month').value;loadMonth();choose(hour);});
+  $('month').addEventListener('change',()=>{month=$('month').value;syncMonthControl();loadMonth();choose(hour);});
   let pendingSeek=null;
   function seek(h){
     h=clamp(Math.round(h),0,finalStep);if(h===hour)return;
@@ -517,14 +553,14 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     if(mode==='weekday')$('detail-note').textContent=n.hasData?'선택 월의 해당 요일 하루 평균 승차·하차 · 공휴일 포함':'요일별 자료 미확보 · 기존 월평균으로 대체하지 않음';
     if(!n.inService){$('detail-count').textContent='—';$('count-unit').hidden=true;$('detail-note').textContent='2025년 6월 28일 개통 · 현재 선택한 달은 개통 전';}
     $('detail-note').hidden=mode!=='weekday'&&n.inService&&n.hasData&&n.openMonth!==month;$('count-unit').textContent=mode!=='hourly'?'건 / 일':'건';
-    $('detail-lines').replaceChildren();for(const l of [...n.lines].sort((a,b)=>a-b)){const dot=document.createElement('i');dot.style.background=DATA.colors[l-1];dot.title=lineName(l);dot.setAttribute('aria-label',lineName(l));$('detail-lines').append(dot);}const txt=document.createElement('span');txt.textContent=[...n.lines].sort((a,b)=>a-b).map(lineName).join(' · ');$('detail-lines').append(txt);
+    $('detail-lines').replaceChildren();for(const l of [...n.lines].sort((a,b)=>a-b)){const dot=document.createElement('i');dot.style.background=routeColor(l);dot.title=lineName(l);dot.setAttribute('aria-label',lineName(l));$('detail-lines').append(dot);}const txt=document.createElement('span');txt.textContent=[...n.lines].sort((a,b)=>a-b).map(lineName).join(' · ');$('detail-lines').append(txt);
     const annual=mode==='monthly',weekly=mode==='weekday';
     const series=annual?monthKeys.map(m=>{
       if(n.openMonth&&m<n.openMonth)return null;
       const values=Object.entries(DATA.monthly[m][n.name]||{}).filter(([l])=>enabled.has(Number(l)));
       return values.length?values.reduce((sum,[,a])=>sum+a.reduce((x,y)=>x+y,0),0):null;
     }):n.hasData?n.values:n.values.map(()=>null);
-    const max=Math.max(1,...series.filter(v=>v!==null)),color=DATA.colors[n.primary-1];
+    const max=Math.max(1,...series.filter(v=>v!==null)),color=routeColor(n.primary);
     const pts=series.map((v,i)=>v===null?null:[4+i*252/(series.length-1),94-v/max*82]);
     let connected=false;const segments=[];
     pts.forEach(p=>{if(!p){connected=false;return;}segments.push((connected?'L':'M')+p[0]+' '+p[1]);connected=true;});
@@ -557,8 +593,9 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     $('station-share').textContent=!usable||proportion===null?'—':((annual||weekly)&&proportion>0?'+':'')+proportion.toFixed(1)+'%';
     const breakdown=[...n.lines].filter(l=>enabled.has(l)).map(l=>{const data=n.lineValues[l];return {line:l,amount:!data?null:weekly?data[hour]:annual?data.reduce((a,b)=>a+b,0):closed?null:data[hour-1]};}).sort((a,b)=>(b.amount||0)-(a.amount||0));
     $('line-breakdown').replaceChildren();const largest=Math.max(1,...breakdown.map(v=>v.amount||0));const lineTotal=breakdown.reduce((sum,v)=>sum+(v.amount||0),0);
-    for(const item of breakdown){const row=document.createElement('div'),head=document.createElement('div'),name=document.createElement('span'),count=document.createElement('b'),rail=document.createElement('div'),bar=document.createElement('div');head.className='breakdown-head';name.textContent=lineName(item.line);count.textContent=!n.inService?'개통 전':item.amount===null?closed&&!annual?'—':'자료 없음':fmt(item.amount)+'건';head.append(name,count);rail.className='breakdown-rail';bar.className='breakdown-fill';bar.style.width=((item.amount||0)/Math.max(lineTotal,1)*100)+'%';bar.style.background=DATA.colors[item.line-1];rail.append(bar);const lower=document.createElement('div'),percent=document.createElement('span');lower.className='breakdown-lower';percent.className='breakdown-percent'+(item.amount>0&&item.amount===largest?' is-leading':'');percent.textContent=item.amount===null||!n.inService||lineTotal<=0?'—':(item.amount/lineTotal*100).toFixed(1)+'%';lower.append(rail,percent);row.append(head,lower);$('line-breakdown').append(row);}
+    for(const item of breakdown){const row=document.createElement('div'),head=document.createElement('div'),name=document.createElement('span'),count=document.createElement('b'),rail=document.createElement('div'),bar=document.createElement('div');head.className='breakdown-head';name.textContent=lineName(item.line);count.textContent=!n.inService?'개통 전':item.amount===null?closed&&!annual?'—':'자료 없음':fmt(item.amount)+'건';head.append(name,count);rail.className='breakdown-rail';bar.className='breakdown-fill';bar.style.width=((item.amount||0)/Math.max(lineTotal,1)*100)+'%';bar.style.background=routeColor(item.line);rail.append(bar);const lower=document.createElement('div'),percent=document.createElement('span');lower.className='breakdown-lower';percent.className='breakdown-percent'+(item.amount>0&&item.amount===largest?' is-leading':'');percent.textContent=item.amount===null||!n.inService||lineTotal<=0?'—':(item.amount/lineTotal*100).toFixed(1)+'%';lower.append(rail,percent);row.append(head,lower);$('line-breakdown').append(row);}
 
+    for(const el of document.querySelectorAll("#detail-count,#detail .detail-facts strong,#line-breakdown b,#line-breakdown .breakdown-percent"))el.classList.toggle("is-placeholder",closed&&el.textContent.trim()==="—");
   }
 
   function updateGeometry(n){for(let i=0;i<axes.length;i++)n.support[i]=n.baseSupport[i]*n.scale;n.boundX=n.baseX*n.scale;n.boundY=n.baseY*n.scale;const pad=gap+Math.max(n.weight*n.scale,1),bx=n.boundX*1.115+pad,by=n.boundY*1.115+pad;n.limitL=bounds.left+bx;n.limitR=bounds.right-bx;n.limitT=bounds.top+by;n.limitB=bounds.bottom-by;}
@@ -597,9 +634,9 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     }
     if(layoutWorker){workerBusy=true;layoutJob={sentAt:performance.now(),token:layoutToken,active,scales:active.map(n=>n.scale),changing};layoutWorker.postMessage({token:layoutToken,bodies:active.map((n,index)=>({index,x:n.x,y:n.y,vx:n.vx,vy:n.vy,support:n.support,boundX:n.boundX,boundY:n.boundY,limitL:n.limitL,limitR:n.limitR,limitT:n.limitT,limitB:n.limitB,entering:false}))});return;}
     let correction=0;
-    for(let pass=0;pass<72;pass++){correction=eachPair(active,separate);for(const n of active)correction=Math.max(correction,wall(n));if(correction<.65)break;}
+    for(let pass=0;pass<18;pass++){correction=eachPair(active,separate);for(const n of active)correction=Math.max(correction,wall(n));if(correction<.65)break;}
     // A large jump can exhaust the spacing solve: clear actual intersections before painting.
-    if(correction>=.65)for(let pass=0;pass<48;pass++){const overlap=eachPair(active,(a,b)=>separate(a,b,.45));let edge=0;for(const n of active)edge=Math.max(edge,wall(n));correction=Math.max(overlap,edge);if(correction<.05)break;}
+    if(correction>=.65)for(let pass=0;pass<48;pass++){const overlap=eachPair(active,(a,b)=>separate(a,b,.45));let edge=0;for(const n of active)edge=Math.max(edge,wall(n));correction=Math.max(overlap,edge);if(correction<.15)break;}
     // Final hard constraints run after growth, before SVG paint; connections never enter this solver.
     const speed=active.reduce((v,n)=>Math.max(v,Math.abs(n.vx),Math.abs(n.vy)),0);
     calmFor=!changing&&speed<.045&&correction<.06?calmFor+dt:0;
@@ -607,7 +644,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   }
   function startLayoutWorker(){
     if(typeof Worker==='undefined'||typeof Blob==='undefined')return;
-    const source=`const gap=${gap},axes=${JSON.stringify(axes)},clamp=${clamp.toString()},contact={};\n${[wall,penetration,eachPair,room,separate].map(fn=>fn.toString()).join('\n')}\nonmessage=({data})=>{const active=data.bodies;let correction=0,passes=0;for(let p=0;p<72;p++){passes++;correction=eachPair(active,separate);for(const n of active)correction=Math.max(correction,wall(n));if(correction<.65)break;}if(correction>=.65)for(let p=0;p<128;p++){passes++;correction=eachPair(active,(a,b)=>separate(a,b,.45));for(const n of active)correction=Math.max(correction,wall(n));if(correction<.05)break;}postMessage({token:data.token,correction,passes,bodies:active.map(n=>[n.index,n.x,n.y,n.vx,n.vy])});};`;
+    const source=`const gap=${gap},axes=${JSON.stringify(axes)},clamp=${clamp.toString()},contact={};\n${[wall,penetration,eachPair,room,separate].map(fn=>fn.toString()).join('\n')}\nonmessage=({data})=>{const active=data.bodies;let correction=0,passes=0;for(let p=0;p<18;p++){passes++;correction=eachPair(active,separate);for(const n of active)correction=Math.max(correction,wall(n));if(correction<.65)break;}if(correction>=.65)for(let p=0;p<128;p++){passes++;correction=eachPair(active,(a,b)=>separate(a,b,.45));for(const n of active)correction=Math.max(correction,wall(n));if(correction<.15)break;}postMessage({token:data.token,correction,passes,bodies:active.map(n=>[n.index,n.x,n.y,n.vx,n.vy])});};`;
     let url;
     try{url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));layoutWorker=new Worker(url);URL.revokeObjectURL(url);chart.dataset.layoutEngine='worker';}
     catch(e){if(url)URL.revokeObjectURL(url);layoutWorker=null;chart.dataset.layoutEngine='main';return;}
@@ -615,23 +652,30 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     layoutWorker.onerror=()=>{layoutWorker.terminate();layoutWorker=null;workerBusy=false;layoutJob=null;chart.dataset.layoutEngine='main';wake();};
   }
   const shore=DATA.shoreCurves;
-  function shoreState(){const p=clamp(tideElapsed/tideMs,0,1),leaving=tideTarget===0;return {frame:leaving?Math.min(95,Math.floor(52+p*43)):Math.min(52,Math.floor(p*52)),thin:leaving?.70:.85,front:H+550-tide*(H+1100),leaving};}
-  function shoreY(x){const state=shoreState(),curve=shore.curves[state.frame],position=clamp(x/W*48,0,47),i=Math.floor(position),offset=mix(curve[i],curve[Math.min(47,i+1)],position-i);return state.front+offset*(W/384)*state.thin;}
+  const flowStudy=true;
+  function flowOffset(x,state){if(!flowStudy)return 0;const p=clamp(tideElapsed/tideMs,0,1),e=Math.sin(Math.PI*p),u=x/W;
+    return e*(78*Math.sin(u*7.2-p*12.6)+34*Math.sin(u*15.5+p*8)+42*Math.sin(p*18.8));}
+  function flowThin(x,state){if(!flowStudy)return state.thin;const p=clamp(tideElapsed/tideMs,0,1);return state.thin*(1+.22*Math.sin(x/W*8-p*14)*Math.sin(Math.PI*p));}
+
+  function shoreState(){const p=clamp(tideElapsed/tideMs,0,1),leaving=tideTarget===0;return {frame:leaving?Math.min(95,Math.floor(52+p*43)):Math.min(52,Math.floor(p*52)),thin:leaving?.70:.85,front:leaving?H+550-tide*(H+1100):H+40-tide*(H+590),leaving};}
+  function shoreY(x){const state=shoreState(),curve=shore.curves[state.frame],position=clamp(x/W*48,0,47),i=Math.floor(position),offset=mix(curve[i],curve[Math.min(47,i+1)],position-i);return state.front+flowOffset(x,state)+offset*(W/384)*flowThin(x,state);}
   function wetness(n){return smooth((n.y-shoreY(n.x)+24)/56);}
-  function stationColor(color,wet=tide){
+  function stationColor(color,wet=tide,restore=false){
     const c=Array.isArray(color)?color:rgb(color),gray=c[0]*.2126+c[1]*.7152+c[2]*.0722;
     const warm=[gray+7,gray+3,gray-3];
-    return 'rgb('+c.map((v,i)=>Math.round(clamp(mix(mix(v,warm[i],.82)+3,v*.93,wet),0,255))).join(' ')+')';
+    return 'rgb('+c.map((v,i)=>Math.round(clamp(mix(mix(v,warm[i],.82)+3,v*(restore?.93:1),wet),0,255))).join(' ')+')';
   }
   const colorCache=new Map();
-  function paint(line,level,tone=0){const key=line+':'+level+':'+tone;if(!colorCache.has(key)){const c=rgb(DATA.colors[line-1]).map((v,i)=>tone>0?mix(v,[246,243,233][i],tone):v);colorCache.set(key,stationColor(c,level/32));}return colorCache.get(key);}
+  function paint(line,level,tone=0,restore=false){const key=line+':'+level+':'+tone+':'+restore;if(!colorCache.has(key)){const c=rgb(routeColor(line)).map((v,i)=>tone>0?mix(v,[246,243,233][i],tone):v);colorCache.set(key,stationColor(c,level/32,restore));}return colorCache.get(key);}
+  function restoredGradient(line,level,position){const key='gradient:'+line+':'+level+':'+position;if(!colorCache.has(key)){const c=rgb(paint(line,level,position<.8?.07:0,true)),alpha=mix(.99,.88,position);colorCache.set(key,'rgb('+c.map((v,i)=>Math.round(mix(v,[225,234,232][i],(1-alpha)*level/32))).join(' ')+')');}return colorCache.get(key);}
   function render(){
+    if(performance.now()-(render.lastAt||0)<16)return;
     chart.dataset.renderGap=(performance.now()-(render.lastAt||performance.now())).toFixed(1);render.lastAt=performance.now();
     for(const n of nodes){attr(n.group,'visibility',n.scale<.0001?'hidden':'visible');attr(n.group,'transform','translate('+n.x.toFixed(2)+' '+n.y.toFixed(2)+') scale('+n.scale.toFixed(5)+')');
       const spotlight=searchSpotlight===selected&&selected?.inService&&selected.visTarget>0;
       const opacity=spotlight?(n===selected?'1':'.22'):activeLine===null||n.lines.has(activeLine)?'1':'.12';if(n.lastOpacity!==opacity){n.group.style.opacity=opacity;n.lastOpacity=opacity;}
       const level=Math.round(wetness(n)*32),color=paint(n.primary,level),key=n.primary+':'+level+':'+n.hasData;
-      if(n.paintKey!==key){n.paintKey=key;attr(n.shape,'stroke',color);for(const stop of n.colorStops)attr(stop.el,'stop-color',paint(n.primary,level,stop.position<.8?.07:0));attr(n.shape,'fill-opacity',1);attr(n.label,'fill-opacity',n.hasData?1:.7);attr(n.shape,'stroke-dasharray',n.hasData?'none':'3 3');attr(n.halo,'fill',color);}
+      if(n.paintKey!==key){n.paintKey=key;attr(n.shape,'stroke',color);for(const stop of n.colorStops){attr(stop.el,'stop-color',restoredGradient(n.primary,level,stop.position));attr(stop.el,'stop-opacity',mix(mix(.99,.88,stop.position),1,level/32));}attr(n.shape,'fill-opacity',1);attr(n.label,'fill-opacity',n.hasData?1:.7);attr(n.shape,'stroke-dasharray',n.hasData?'none':'3 3');attr(n.halo,'fill',color);}
       attr(n.halo,'visibility',hovered===n||selected===n?'visible':'hidden');
       const d=Math.min(n.w,n.h)*.1;for(const m of n.markers){attr(m.el,'cx',m.x.toFixed(2));attr(m.el,'cy',0);attr(m.el,'r',(d/2*m.amount).toFixed(2));attr(m.el,'fill',paint(m.line,level));}
     }
@@ -737,7 +781,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
         else if(births[2]>=0&&clock-births[2]<1.8&&now-lastHull>120){capture(2);lastHull=now;}}
       const viewTransform=water.style.transform;if(canvas.style.transform!==viewTransform){canvas.style.transformOrigin='0 0';canvas.style.transform=viewTransform;lastPaint=-100;}
       if(now-lastPaint<33||(!playing&&!layoutAwake&&moved<.001&&lastPaint>=0&&lastWater>=0))return;lastPaint=now;
-      for(let i=0;i<48;i++){curve[i*4]=Math.round((shore.curves[state.frame][i]/256+.5)*255);curve[i*4+3]=255;}
+      for(let i=0;i<48;i++){const x=i/47*W,offset=(shore.curves[state.frame][i]*flowThin(x,state)/state.thin+flowOffset(x,state)/(W/384)/state.thin);curve[i*4]=Math.round(clamp(offset/256+.5,0,1)*255);curve[i*4+3]=255;}
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shoreTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,48,1,0,gl.RGBA,gl.UNSIGNED_BYTE,curve);
       gl.uniform2f(u.res,innerWidth*ratio,innerHeight*ratio);gl.uniform1f(u.dpr,ratio);gl.uniform1f(u.time,clock);gl.uniform1f(u.front,state.front*1600/W);gl.uniform1f(u.thin,state.thin);gl.uniform1f(u.settled,closed?Math.max(0,1-tideElapsed/400):1);
       gl.uniform3f(u.pointer,cursor.x/W*innerWidth*ratio,cursor.y/W*innerWidth*ratio,cursor.amount);gl.uniform3fv(u.births,new Float32Array(births));gl.uniform2fv(u['origins[0]'],origins);gl.drawArrays(gl.TRIANGLES,0,6);
@@ -755,7 +799,19 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
     const unit=waterWidth/W,state=shoreState(),scale=W/384;
     if((crossing||residue)&&shoreAtlas.complete&&shoreAtlas.naturalWidth){
       ctx.imageSmoothingEnabled=false;ctx.globalAlpha=(state.leaving?.55:.9)*(crossing?1:residue);
-      ctx.drawImage(shoreAtlas,(state.frame%12)*384,Math.floor(state.frame/12)*184,384,184,0,(state.front-14*scale*state.thin)*unit,waterWidth,184*scale*state.thin*unit);ctx.globalAlpha=1;
+      if(!flowStudy){ctx.drawImage(shoreAtlas,(state.frame%12)*384,Math.floor(state.frame/12)*184,384,184,0,(state.front-14*scale*state.thin)*unit,waterWidth,184*scale*state.thin*unit);}
+      else{
+        // Warp the existing approved atlas; sand, palette and pixel scale stay intact.
+        const p=clamp(tideElapsed/tideMs,0,1),envelope=Math.sin(Math.PI*p);
+        for(let col=0;col<384;col+=2){
+          const x=(col+1)/384*W,t=flowThin(x,state),offset=flowOffset(x,state);
+          const frame=clamp(state.frame+Math.round(envelope*9*Math.sin(col/384*9-p*17)),state.leaving?52:0,state.leaving?95:52);
+          const originalCurve=shore.curves[state.frame][clamp(Math.round(col/384*47),0,47)];
+          const animatedCurve=shore.curves[frame][clamp(Math.round(col/384*47),0,47)];
+          const align=(originalCurve-animatedCurve)*scale*t;
+          ctx.drawImage(shoreAtlas,(frame%12)*384+col,Math.floor(frame/12)*184,2,184,col/384*waterWidth,(state.front+offset+align-14*scale*t)*unit,2/384*waterWidth+.2,184*scale*t*unit);
+        }
+      }ctx.globalAlpha=1;
     }
   }
   loadMonth();for(const n of nodes)transfer(n,true);resize(true);choose(0,true);
@@ -763,7 +819,7 @@ aside[aria-label="노선 선택"]{bottom:102px}@media(max-width:600px){aside[ari
   function tick(dt){if(pendingSeek!==null){const h=pendingSeek;pendingSeek=null;seek(h);}if(playing||layoutAwake||tideElapsed<tideMs)motion(clamp(dt,0,250));if(!workerBusy&&(dirty||layoutAwake))render();}
   let frameCost=0,frameSamples=0,motionCost=0,motionSamples=0;
   function frame(now){chart.dataset.frameGap=(now-last).toFixed(1);const dt=clamp(now-last,0,250);last=now;const busy=layoutAwake,started=performance.now();tick(dt);drawWater(dt,now);const cost=performance.now()-started;frameCost+=cost;if(busy){motionCost+=cost;if(++motionSamples===16){chart.dataset.motionCost=(motionCost/motionSamples).toFixed(1);motionCost=0;motionSamples=0;}}if(++frameSamples===30){chart.dataset.frameCost=(frameCost/frameSamples).toFixed(1);frameCost=0;frameSamples=0;}requestAnimationFrame(frame);}requestAnimationFrame(frame);
-  window.subwayPrototype={tick,setMode,select(h){setPlay(false);seek(h);},play:()=>setPlay(true),pause:()=>setPlay(false),toggleLine,selectStation:name=>selectStation(by.get(name)||null),selectMonth(m){if(!DATA.monthly[m])return;if(mode==='monthly'){chooseMonthly(monthKeys.indexOf(m));return;}month=m;$('month').value=m;loadMonth();choose(hour);},snapshot(){let conflicts=0,maxDepth=0,outside=0;const active=nodes.filter(n=>n.scale>.0001);eachPair([...active],(a,b)=>{const hit=penetration(a,b,gap-.1);if(hit&&hit.depth>.1){conflicts++;maxDepth=Math.max(maxDepth,hit.depth);}});for(const n of active)if(n.x-n.boundX<bounds.left-.1||n.x+n.boundX>bounds.right+.1||n.y-n.boundY<bounds.top-.1||n.y+n.boundY>bounds.bottom+.1)outside++;return{version:2,mode,month,hour,label:label(),playing,rate,night,bounds,layoutAwake,zoom,sizeFactor,collisions:{conflicts,maxDepth,outside},nodes:nodes.map(n=>({name:n.name,x:n.x,y:n.y,scale:n.scale,w:n.w*n.scale,h:n.h*n.scale,value:value(n),hasData:n.hasData,primary:n.primary,visibility:n.visibility})),selected:selected?.name,connections:connections.length};}};
+  window.subwayPrototype={tick,setMode,select(h){setPlay(false);seek(h);},play:()=>setPlay(true),pause:()=>setPlay(false),toggleLine,selectStation:name=>selectStation(by.get(name)||null),selectMonth(m){if(!DATA.monthly[m])return;if(mode==='monthly'){chooseMonthly(monthKeys.indexOf(m));return;}month=m;$('month').value=m;syncMonthControl();loadMonth();choose(hour);},snapshot(){let conflicts=0,maxDepth=0,outside=0;const active=nodes.filter(n=>n.scale>.0001);eachPair([...active],(a,b)=>{const hit=penetration(a,b,gap-.1);if(hit&&hit.depth>.1){conflicts++;maxDepth=Math.max(maxDepth,hit.depth);}});for(const n of active)if(n.x-n.boundX<bounds.left-.1||n.x+n.boundX>bounds.right+.1||n.y-n.boundY<bounds.top-.1||n.y+n.boundY>bounds.bottom+.1)outside++;return{version:2,mode,month,hour,label:label(),playing,rate,night,bounds,layoutAwake,zoom,sizeFactor,collisions:{conflicts,maxDepth,outside},nodes:nodes.map(n=>({name:n.name,x:n.x,y:n.y,scale:n.scale,w:n.w*n.scale,h:n.h*n.scale,value:value(n),hasData:n.hasData,primary:n.primary,visibility:n.visibility})),selected:selected?.name,connections:connections.length};}};
 })();
 </script>
 </body>
