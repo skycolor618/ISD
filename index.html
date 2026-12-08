@@ -314,6 +314,9 @@ aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
   function elasticSize(start,target,t){
     // A visible overshoot in either direction, with a bounded temporary excursion.
     const growing=target>start,c=growing?2.8:2.35;
+    const growth=growing?clamp((target-start)/Math.max(target,.001),0,1):0;
+    const softStart=smooth(clamp((growth-.22)/.33,0,1));
+    t=mix(t,t*t*(2-t),softStart);
     const curve=1+(c+1)*(t-1)**3+c*(t-1)**2;
     const raw=mix(start,target,curve);
     return growing?Math.min(raw,target*1.12):Math.max(raw,target*.88);
@@ -606,7 +609,7 @@ aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
       n.delay=closed?0:18*(n.line-1)+n.seed*65;
       if(n.waveOpening)n.delay=0;
       else if(tideChanged&&!direct){const y=clamp(n.y/H,0,1);n.delay=Math.max(0,(closed?y:1-y)*tideMs-320);}
-      n.motionDuration=closed?1550: n.target>n.start?mix(540,630,n.seed):mix(450,530,n.seed);
+      n.motionDuration=closed?1550: n.target>n.start?mix(540,630,n.seed)+160*smooth(clamp(((n.target-n.start)/n.target-.22)/.33,0,1)):mix(450,530,n.seed);
       n.motion=immediate?n.motionDuration+n.delay:0;
       if(immediate){n.dataScale=n.target;n.scale=n.target*n.visibility;}
       longest=Math.max(longest,n.motionDuration+n.delay+(n.waveOpening?tideMs+240:0));
@@ -944,15 +947,36 @@ aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
     }
     if(animating){dirty=true;layoutAwake=true;}physics(Math.min(dt,20));
   }
-  function view(){viewport.setAttribute('transform','translate('+(center.x+panX)+' '+(center.y+panY)+') scale('+zoom+') translate('+(-center.x)+' '+(-center.y)+')');$('zoom-value').textContent=Math.round(zoom*100)+'%';const u=innerWidth/W;water.style.transformOrigin='0 0';water.style.transform='translate('+((center.x+panX)*u)+'px,'+((center.y+panY)*u)+'px) scale('+zoom+') translate('+(-center.x*u)+'px,'+(-center.y*u)+'px)';}
+  function view(){viewport.setAttribute('transform','translate('+(center.x+panX)+' '+(center.y+panY)+') scale('+zoom+') translate('+(-center.x)+' '+(-center.y)+')');$('zoom-value').textContent=Math.round(zoom*100)+'%';}
   const point=e=>{const r=chart.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
   function zoomAt(next,p=center){next=clamp(next,1,3);const ratio=next/zoom;panX=p.x-center.x-(p.x-center.x-panX)*ratio;panY=p.y-center.y-(p.y-center.y-panY)*ratio;zoom=next;if(zoom===1)panX=panY=0;view();dirty=true;}
-  function resetView(){zoom=1;panX=panY=0;view();dirty=true;}
+  function resetView(){pendingZoom=null;zoom=1;panX=panY=0;view();dirty=true;}
   $('zoom-in').addEventListener('click',()=>zoomAt(zoom*1.2));$('zoom-out').addEventListener('click',()=>zoomAt(zoom/1.2));$('view-reset').addEventListener('click',resetView);
-  chart.addEventListener('wheel',e=>{e.preventDefault();if(gesture&&e.ctrlKey)return;zoomAt(zoom*Math.exp(-e.deltaY*(e.ctrlKey?.009:.0015)),point(e));},{passive:false});
-  chart.addEventListener('gesturestart',e=>{e.preventDefault();gesture={scale:e.scale||1,point:point(e)};},{passive:false});
-  chart.addEventListener('gesturechange',e=>{e.preventDefault();if(gesture&&e.scale>0){zoomAt(zoom*Math.pow(e.scale/gesture.scale,2.25),gesture.point);gesture.scale=e.scale;}},{passive:false});
-  chart.addEventListener('gestureend',e=>{e.preventDefault();gesture=null;},{passive:false});
+  let pendingZoom=null;
+  function queueZoom(factor,anchor){
+    const previous=pendingZoom?.value??zoom;
+    pendingZoom={value:clamp(previous*factor,1,3),anchor};
+  }
+  chart.addEventListener('wheel',e=>{
+    e.preventDefault();
+    if(gesture)return;
+    queueZoom(Math.exp(-e.deltaY*(e.ctrlKey?.007:.0015)),point(e));
+  },{passive:false});
+  document.addEventListener('gesturestart',e=>{
+    if(!chart.contains(e.target))return;
+    e.preventDefault();
+    gesture={scale:e.scale||1,point:point(e)};
+  },{capture:true,passive:false});
+  document.addEventListener('gesturechange',e=>{
+    if(!gesture)return;
+    e.preventDefault();
+    if(e.scale>0){queueZoom(e.scale/gesture.scale,gesture.point);gesture.scale=e.scale;}
+  },{capture:true,passive:false});
+  document.addEventListener('gestureend',e=>{
+    if(!gesture)return;
+    e.preventDefault();
+    gesture=null;
+  },{capture:true,passive:false});
   let lastDragDistance=0;
   chart.addEventListener('pointerdown',e=>{if(e.button!==0)return;lastDragDistance=0;drag={...point(e),startX:e.clientX,startY:e.clientY};});
   chart.addEventListener('pointermove',e=>{if(!drag||zoom===1)return;const p=point(e);lastDragDistance=Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY);if(lastDragDistance>5){chart.style.cursor='grabbing';panX+=p.x-drag.x;panY+=p.y-drag.y;drag.x=p.x;drag.y=p.y;view();dirty=true;}});
@@ -1059,7 +1083,7 @@ aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
   loadMonth();for(const n of nodes)transfer(n,true);resize(true);choose(0,true);
   for(let i=0;i<6;i++)physics(16);for(const n of nodes){n.restX=n.x-center.x;n.restY=n.y-center.y;n.restFactor=sizeFactor;}render();startLayoutWorker();
   function advanceSearchSpotlight(){if(searchSpotlightAmount>0){const t=clamp((performance.now()-searchSpotlightStarted-1000)/450,0,1);searchSpotlightAmount=1-t*t*(3-2*t);dirty=true;}}
-  function tick(dt){advanceSearchSpotlight();if(pendingSeek!==null){const h=pendingSeek;pendingSeek=null;seek(h);}if(playing||layoutAwake||tideElapsed<tideMs)motion(clamp(dt,0,250));if(dirty||layoutAwake)render();}
+  function tick(dt){if(pendingZoom){const {value,anchor}=pendingZoom;pendingZoom=null;if(value!==zoom)zoomAt(value,anchor);}advanceSearchSpotlight();if(pendingSeek!==null){const h=pendingSeek;pendingSeek=null;seek(h);}if(playing||layoutAwake||tideElapsed<tideMs)motion(clamp(dt,0,250));if(dirty||layoutAwake)render();}
   // Opt-in diagnostics use the same production path. No automatic playback or hidden test mode.
   const perfFlags=new URLSearchParams(location.search);
   const perfVisible=perfFlags.has('perf');
