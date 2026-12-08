@@ -255,6 +255,31 @@ aside[aria-label="노선 선택"]{width:clamp(210px,14.5vw,260px);bottom:112px}
 .transport{bottom:38px}
 }
 </style>
+<style id="presentation-ui-sizing">
+@media(min-width:1100px){
+  .mixed-title{width:clamp(320px,25vw,362px)}
+  aside[aria-label="노선 선택"]{width:clamp(200px,14vw,240px)}
+  .search-field{min-height:42px;padding:8px 14px}
+  #station-search,.key{font-size:14px}
+  .key{max-height:34px}
+  #detail{width:clamp(305px,21vw,365px);padding-top:25px}
+  #detail-name{font-size:38px}
+  .count{font-size:46px}
+  .stat-row,.stat-row b,.breakdown-head,.breakdown-percent,.detail-section h3{font-size:14px}
+  .detail-facts strong{font-size:23px}
+  #line-breakdown{gap:14px}
+  .view-tools{right:calc(clamp(305px,21vw,365px) + 48px)}
+  .view-mode button{padding:9px 16px}
+  #month-trigger{padding-top:10px;padding-bottom:10px}
+  .transport{height:62px;padding-block:13px}
+  #clock{font-size:15px}
+}
+</style>
+<style id="route-list-spacing">
+@media(min-width:1100px){
+  #legend .key{font-size:16px;max-height:43px}
+}
+</style>
 </head>
 <body>
 <main id="scene" aria-label="서울 지하철 시간대별 이용량 ver.2">
